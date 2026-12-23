@@ -1022,6 +1022,7 @@ main { padding-block: 6px 48px; }
     speakTTS(text);
   }
   function speakTTS(text) {
+    text = text.replace(/ةْ/g, "ة");   // at a pause ة is "a", not "at"
     const ss = window.speechSynthesis;
     if (!canTTS || !ss) return sayFail("no-api");
     let started = false, failed = "";
@@ -1477,8 +1478,9 @@ main { padding-block: 6px 48px; }
       `${esc(tr(s))} → ${esc(tr(p))} · схема ${arIn(marked(pat, FAL))}`, { say: pausal(s) + "، " + pausal(p), subHtml: true })).join("");
     return `<div class="card white gr-card">
         <span class="eyebrow">Род</span><h3>Мужской и женский</h3>
-        <p>Женский род чаще всего узнаётся по окончанию ${arIn("ة")} — «та марбута». Оно читается как «-а», а перед окончаниями — как «-ат».</p>
+        <p>Чтобы получить женский род, к слову обычно добавляют в конце букву ${arIn("ة")} («та марбута»). Она читается просто как «-а»: му‘аллим — учитель, му‘аллима — учительница.</p>
         <div class="gr-list">${gen}</div>
+        <p class="note">Звук «т» появляется, только если к слову что-то присоединить: ${arIn("مَدْرَسَة")} «мадраса» — школа, ${arIn("مَدْرَسَتِي")} «мадрасатӣ» — моя школа.</p>
         <p class="note">Без ${arIn("ة")}, но женского рода: ${arIn("شَمْس")} солнце, ${arIn("أُمّ")} мать, ${arIn("بِنْت")} девочка — их надо запомнить.</p>
       </div>
       <div class="card glass gr-card">
