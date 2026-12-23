@@ -195,6 +195,16 @@ main { padding-block: 6px 48px; }
 .abc-form { background: var(--cream); color: var(--wine-deep); border-radius: 18px; padding: 8px 4px 10px; display: flex; flex-direction: column; align-items: center; }
 .abc-form .ar { font-size: 50px; line-height: 1.5; }
 .abc-form small { font-size: 12.5px; color: var(--muted); }
+.abc-vow { display: flex; flex-direction: column; gap: 8px; }
+.abc-vow .eyebrow { color: rgba(251,246,239,0.6); }
+.abc-vow-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.abc-v { background: rgba(251,246,239,0.08); color: inherit; border: 1px solid rgba(251,246,239,0.16); border-radius: 16px; padding: 4px 4px 8px; display: flex; flex-direction: column; align-items: center; cursor: pointer; font: inherit; transition: background 0.15s; }
+.abc-v:hover, .abc-v:focus-visible { background: rgba(251,246,239,0.18); }
+.abc-v:active { transform: scale(0.96); }
+.abc-v .ar { font-size: 36px; line-height: 1.5; }
+.abc-v b { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.abc-v small { font-size: 11.5px; color: rgba(251,246,239,0.6); }
+.abc-vow.enter { animation: fadeup 0.4s cubic-bezier(.2,.8,.2,1) 0.08s both; }
 .abc-warn { margin: 0; font-size: 14px; padding: 10px 14px; border-radius: 14px; background: rgba(238,122,47,0.18); }
 .abc-ex { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(251,246,239,0.14); }
 .abc-ex .eyebrow { color: rgba(251,246,239,0.6); }
@@ -794,6 +804,7 @@ main { padding-block: 6px 48px; }
     $("#loading").hidden = true;
     route();
     window.addEventListener("hashchange", route);
+    if (/[?&]say-texts\b/.test(location.search)) dumpSayTexts();
     let lastW = 0;
     new ResizeObserver(() => { const w = $("#arch").clientWidth; if (w && w !== lastW) { lastW = w; drawTree(false); } }).observe($("#arch"));
   }).catch(() => { $("#loading").textContent = "Не удалось загрузить корни. Обновите страницу."; });
@@ -965,7 +976,8 @@ main { padding-block: 6px 48px; }
   // Read a single word in pause form (waqf): no case ending, so كَاتِب sounds "katib", not "katibun".
   // A sukun on the last letter tells the voice to stop there; words already ending in a vowel (verbs) stay as they are.
   const pausal = ar => /[ً-ْ]$/.test(ar) ? ar : ar + "ْ";
-  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const canTTS = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const canSpeak = typeof Audio !== "undefined" || canTTS;
   const SPLOG = [];
   const slog = msg => { const ss = window.speechSynthesis; SPLOG.push(`${new Date().toISOString().slice(11, 23)} ${msg}` + (ss ? ` [speaking=${ss.speaking} pending=${ss.pending} paused=${ss.paused}]` : "")); if (SPLOG.length > 40) SPLOG.shift(); };
   let currentUtt = null;          // keep a reference: WebKit/Chrome may garbage-collect an utterance and stay silent
@@ -976,10 +988,42 @@ main { padding-block: 6px 48px; }
     u.rate = 0.8;
     return u;
   }
+  // ---- Recorded audio ----
+  // audio/<key>.mp3 are recorded once with a neural Arabic voice by tools/make_audio.py.
+  // They play on every phone, including Android/Telegram where there is no Arabic system voice;
+  // the browser voice (speechSynthesis) is only a fallback for text that has no recording.
+  // sayKey must match say_key() in tools/make_audio.py.
+  function sayKey(s) {
+    let a = 0x811c9dc5, b = 0x050c5d1f;
+    for (const x of new TextEncoder().encode(s)) { a = Math.imul(a ^ x, 0x01000193) >>> 0; b = Math.imul(b ^ x, 0x01000193) >>> 0; }
+    return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
+  }
+  let AUDIO_KEYS = null, HUMAN = new Set();   // HUMAN: recorded by a person (record.html), stored as .m4a
+  fetch("audio/index.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.keys) { AUDIO_KEYS = new Set(j.keys); HUMAN = new Set(j.human || []); } }).catch(() => {});
+  const player = typeof Audio !== "undefined" ? new Audio() : null;
+  function playRecorded(text) {
+    const k = sayKey(text);
+    if (!player || !AUDIO_KEYS || !AUDIO_KEYS.has(k)) return false;
+    slog("tap → mp3 " + k + " " + text);
+    try { if (canTTS) window.speechSynthesis.cancel(); } catch (e) {}
+    // play() is called synchronously inside the tap, so iOS and Telegram allow it
+    player.pause(); player.src = "audio/" + k + (HUMAN.has(k) ? ".m4a" : ".mp3");
+    const p = player.play();
+    if (p && p.catch) p.catch(e => {
+      slog("mp3 failed " + (e && e.name));
+      if (e && e.name === "AbortError") return;           // the next tap interrupted this one
+      if (canTTS) speakTTS(text); else sayFail("mp3-" + (e && e.name));
+    });
+    return true;
+  }
   function speak(t) {
-    const ss = window.speechSynthesis;
-    if (!canSpeak || !ss) return sayFail("no-api");
     const text = pausal(t);
+    if (playRecorded(text)) return;
+    speakTTS(text);
+  }
+  function speakTTS(text) {
+    const ss = window.speechSynthesis;
+    if (!canTTS || !ss) return sayFail("no-api");
     let started = false, failed = "";
     const arm = u => {
       u.onstart = () => { started = true; slog("onstart"); };
@@ -1002,7 +1046,7 @@ main { padding-block: 6px 48px; }
     }, 700);
     setTimeout(() => { slog(started ? "ok: started" : "FAILED " + (failed || "no-start")); if (!started) sayFail(failed || (arVoice ? "no-start" : "no-voice")); }, 2600);
   }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && canTTS) { try { window.speechSynthesis.cancel(); } catch (e) {} } });
   let toastTimer = null;
   function sayFail(reason) {
     let el = document.getElementById("toast");
@@ -1060,6 +1104,7 @@ main { padding-block: 6px 48px; }
       "speechSynthesis: " + ("speechSynthesis" in window) + ", utterance: " + ("SpeechSynthesisUtterance" in window),
       "voices total: " + voices.length + ", arabic: " + ar.map(v => `${v.name} (${v.lang}${v.localService ? ", local" : ""})`).join("; "),
       "chosen voice: " + (arVoice ? arVoice.name + " " + arVoice.lang : "none"),
+      "recordings: " + (AUDIO_KEYS ? AUDIO_KEYS.size : "not loaded"),
       "telegram: " + (window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.platform + " " + window.Telegram.WebApp.version : "no"),
       "— log —"
     ].concat(SPLOG.length ? SPLOG : ["(пусто — нажмите ▶ хотя бы раз)"]);
@@ -1069,6 +1114,33 @@ main { padding-block: 6px 48px; }
     el.hidden = false;
     el.querySelector("[data-close]").onclick = () => { el.hidden = true; };
   });
+  // Every text a ▶ button can speak, for tools/make_audio.py (opened as index.html?say-texts).
+  // Renders each grammar topic and verb table off-screen and collects their data-say values.
+  function dumpSayTexts() {
+    // groups: [title, [[arabic, note], ...]] — for the listening page; a text appears in the first group that has it
+    // tts: text → [what the voice reads, speed] when it differs from the default (letters and syllables)
+    const out = new Set(), groups = [], tts = {};
+    let cur = null;
+    const group = title => { cur = [title, []]; groups.push(cur); };
+    const add = (s, note, how) => { if (!s || !/[؀-ۿ]/.test(s)) return; const p = pausal(s); if (out.has(p)) return; out.add(p); cur[1].push([p, note || ""]); if (how) tts[p] = [how.includes("exact") ? how[0] : pausal(how[0]), ...how.slice(1)]; };
+    const scrape = sel => document.querySelectorAll(sel + " [data-say]").forEach(b => add(b.dataset.say));
+    LETTERS.forEach(L => { group("Буква " + L.ru + " " + L.c); add(L.n, "название буквы", L.c === "ث" ? [L.n, "-25%", VOICE2] : [L.n, "-25%"]); syllables(L).forEach(s => add(s[0], s[2] + " · " + s[1], s[3])); });
+    group("Слова");
+    WORDS.forEach(w => add(w.ar, w.tr + " — " + w.ru));
+    Object.values(EXTRA_EXAMPLES).forEach(x => add(x.ar, x.tr + " — " + x.ru));
+    PRESETS.forEach(p => add(p[0], p[1] + " — " + p[2], [p[3], "-10%"]));   // p[3]: with vowels, so مدرسة is not read "mudarrisa"
+    const gr = Object.assign({}, GR), vb = Object.assign({}, VB);
+    group("Правила (грамматика)");
+    TOPICS.forEach(([t]) => { GR.t = t; for (let i = 0; i < 5; i++) { GR.poss = Math.min(i, POSS_NOUNS.length - 1); GR.cas = Math.min(i, CASE_NOUNS.length - 1); renderGrammar(false); scrape("#gr-body"); } });
+    VERBS.forEach((V, i) => { group("Глагол «" + V.ru + "»"); TENSES.forEach(([t]) => [false, true].forEach(neg => { Object.assign(VB, { i, t, neg, dual: true }); renderVerbs(false); scrape("#vb-pick"); scrape("#vb-table"); })); });
+    Object.assign(GR, gr); Object.assign(VB, vb);
+    group("Прочее");
+    scrape("body");
+    const pre = document.createElement("pre"); pre.id = "say-texts"; pre.textContent = JSON.stringify([...out]);
+    const pg = document.createElement("pre"); pg.id = "say-groups"; pg.textContent = JSON.stringify(groups.filter(g => g[1].length));
+    const pt = document.createElement("pre"); pt.id = "say-tts"; pt.textContent = JSON.stringify(tts);
+    document.body.innerHTML = ""; document.body.append(pre, pg, pt);
+  }
   // ---------- Alphabet ----------
   // c: letter, n: Arabic name, ru: name in Russian, s: sound (Cyrillic), d: how to say it, j: joins the NEXT letter
   const LETTERS = [
@@ -1137,6 +1209,30 @@ main { padding-block: 6px 48px; }
     return best;
   }
 
+  // The letter with each vowel: short (fatha, kasra, damma), long, and with sukun after «а».
+  // Alif carries no vowel of its own, so its row uses hamza on alif (أَ إِ أُ).
+  const VOICE2 = "ar-IQ-BasselNeural";   // second free voice, only for sounds the main one mispronounces
+  function syllables(L) {
+    const alif = L.c === "ا", c = alif ? "أ" : L.c, k = alif ? "" : L.s.split(/[ (\/]/)[0];
+    const kasra = alif ? "إ" : c;
+    const rows = [
+      [c + "َ", "фатха", k + "а"], [kasra + "ِ", "кясра", k + "и"], [c + "ُ", "дамма", k + "у"],
+      [alif ? "آ" : c + "َا", "долгое а", k + "а̄"], [kasra + "ِي", "долгое и", k + "ӣ"], [c + "ُو", "долгое у", k + "ӯ"]
+    ];
+    if (!alif) rows.push(["أَ" + c + "ْ", "сукун", "а" + k]);
+    // How the recording is made (tools/make_audio.py): a lone short syllable like بَ comes out of the
+    // voice blurred, so short vowels are recorded from the long spelling and then cut short ("short"); long vowels are slowed down.
+    rows.forEach((r, i) => { r[3] = i < 3 ? [rows[i + 3][0], "-30%", "short"] : i < 6 ? [r[0], "-55%"] : [r[0], "-40%"]; });
+    // The main voice gets these wrong (measured): ث comes out as "z" or "s" instead of th, أَجْ is voiceless, أَفْ and هُ are voiced.
+    const redo = { "ث": [0, 1, 2, 3, 4, 5, 6], "ج": [6], "ف": [6], "ه": [2, 5] }[L.c] || [];
+    redo.forEach(i => rows[i][3].push(VOICE2));
+    // Vowels on their own: the main voice blurs them (أُ was not even "u"). "exact": keep this spelling, add no sukun.
+    if (alif) ["أَا", "إِي", "أُو"].forEach((t, i) => {
+      rows[i][3] = [t, "-30%", "short", VOICE2, "exact"];
+      rows[i + 3][3] = [t, "-55%", VOICE2, "exact"];
+    });
+    return rows;
+  }
   const A = { i: 1, build: [] };
   function renderAlphabet() {
     $("#abc-grid").innerHTML = LETTERS.map((L, i) => `<button class="abc-tile ${L.j ? "" : "nc"}" data-li="${i}" aria-pressed="${i === A.i}" aria-label="${esc(L.ru)}">
@@ -1162,6 +1258,8 @@ main { padding-block: 6px 48px; }
         ${canSpeak ? `<button class="pop-btn ghost abc-say" data-say="${esc(L.n)}" aria-label="Послушать название">▶</button>` : ""}
       </div>
       <div class="abc-forms ${animate ? "enter" : ""}">${["fin", "med", "ini", "iso"].map(k => `<div class="abc-form"><span class="ar" lang="ar">${F[k]}</span><small>${FORM_NAME[k]}</small></div>`).join("")}</div>
+      <div class="abc-vow ${animate ? "enter" : ""}"><span class="eyebrow">С огласовками · нажмите, чтобы послушать</span>
+        <div class="abc-vow-grid">${syllables(L).map(([ar, name, ru]) => `<button class="abc-v" data-say="${esc(ar)}"><span class="ar" lang="ar">${ar}</span><b>${esc(ru)}</b><small>${esc(name)}</small></button>`).join("")}</div></div>
       ${L.j ? "" : `<p class="abc-warn">Буква «${esc(L.ru)}» не цепляется к следующей букве, поэтому формы «в начале» и «в середине» совпадают с отдельной и конечной.</p>`}
       ${exHtml}`;
   }
@@ -1175,7 +1273,7 @@ main { padding-block: 6px 48px; }
   $("#abc-card").addEventListener("click", e => { const t = e.target.closest("[data-say]"); if (t) speak(t.dataset.say); });
 
   // «Тренируй соединения»: tap letters and watch them join
-  const PRESETS = [["كتاب", "китаб", "книга"], ["مدرسة", "мадраса", "школа"], ["باب", "баб", "дверь"], ["جميل", "джамиль", "красивый"]];
+  const PRESETS = [["كتاب", "китаб", "книга", "كِتَاب"], ["مدرسة", "мадраса", "школа", "مَدْرَسَة"], ["باب", "баб", "дверь", "بَاب"], ["جميل", "джамиль", "красивый", "جَمِيل"]];
   // Does the built string match a word we know? Harakat and hamza seats are ignored.
   const bare = s => s.replace(/[\u064B-\u0652\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي");
   function lookupBuilt(str) {
