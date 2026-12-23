@@ -1,0 +1,36 @@
+# Supabase pauses free projects after about a week with little database activity.
+# Once a day this asks the database for one row, so the progress server stays on.
+# It uses only the public key from config.js; the table is closed to it, so the answer is always empty.
+# If the server does not answer, the run fails and GitHub emails the owner.
+name: Keep server awake
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: config.js
+          sparse-checkout-cone-mode: false
+      - name: Ask the database
+        run: |
+          url=$(sed -nE 's/.*supabaseUrl: *"([^"]+)".*/\1/p' config.js)
+          key=$(sed -nE 's/.*anonKey: *"([^"]+)".*/\1/p' config.js)
+          curl --fail-with-body --silent --show-error --max-time 30 --retry 4 --retry-delay 15 --retry-all-errors \
+            -H "apikey: $key" -w '\nHTTP %{http_code}\n' "${url%/}/rest/v1/learners?select=tg_id&limit=1"
+      # GitHub switches off schedules in public repositories after 60 days without commits; this restarts that countdown.
+      - name: Keep this schedule on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/keep-server-awake.yml/enable"
