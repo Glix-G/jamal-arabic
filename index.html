@@ -537,6 +537,38 @@ main { padding-block: 6px 48px; }
 .prog-card .eyebrow, .prog-card .streak { position: relative; }
 .streak { font-size: 14.5px; color: var(--muted); position: relative; max-width: 70%; line-height: 1.4; }
 
+/* Numbers («Цифры») */
+.nu { display: flex; flex-direction: column; gap: 16px; }
+.nu-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }   /* digits run left to right, unlike letters */
+.nu-grid .abc-tile .ar { font-size: 44px; line-height: 1.3; }
+.nu-grid .abc-tile small { font-size: 14px; }
+.nu-tips { display: flex; flex-direction: column; gap: 10px; }
+.nu-tips p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.nu-tips .ar { font-size: 1.35em; line-height: 1; color: var(--wine); font-weight: 700; }
+#nu-card .gr-row small { line-height: 1.4; }
+.nu-any { display: flex; flex-direction: column; gap: 16px; }
+.nu-any .abc-sec-h small { color: var(--muted); }
+.nu-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.nu-in input { width: 150px; height: 60px; padding: 0 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--sand); color: var(--ink); font: 500 32px/1 var(--f-ui); font-variant-numeric: tabular-nums; }
+.nu-res { display: grid; grid-template-columns: auto minmax(0, 1fr) 44px; gap: 6px 20px; align-items: center; padding: 14px 18px; border-radius: 20px; background: var(--sand); }
+#nu-card .abc-warn .ar { font-size: 1.4em; line-height: 1; color: var(--gold); }
+.nu-res .d { text-align: left; font-size: 52px; line-height: 1.4; color: var(--wine); font-weight: 700; }
+.nu-res .w { display: block; font-size: 30px; line-height: 1.7; color: var(--wine-deep); text-align: left; }
+.nu-res small { display: block; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.nu-res .pop-btn { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+.nu-parts { display: flex; flex-wrap: wrap; gap: 8px; direction: rtl; justify-content: flex-end; margin-top: 12px; }
+.nu-parts button { display: flex; flex-direction: column; align-items: center; padding: 4px 14px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--cream); cursor: pointer; }
+.nu-parts .ar { font-size: 26px; line-height: 1.6; color: var(--wine); }
+.nu-parts small { direction: ltr; font-size: 13px; color: var(--muted); }
+.nu-hint { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 560px) {
+  .nu-res { grid-template-columns: minmax(0, 1fr) 44px; padding: 12px 14px; }
+  .nu-res .w { grid-column: 1 / -1; }
+  .nu-res .txt { grid-column: 1 / -1; grid-row: 2; }
+  .nu-res .w { font-size: 27px; }
+  .nu-grid .abc-tile .ar { font-size: 38px; }
+}
+
 /* Roots sheet */
 .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(63,16,26,0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .sheet-in { width: min(860px, 100%); max-height: 100%; overflow: auto; background: var(--cream); border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 18px; }
@@ -673,6 +705,7 @@ main { padding-block: 6px 48px; }
     <a class="brand" href="#abc" aria-label="JAMAL Arabic"><img class="logo" src="logo.png" alt="" width="48" height="48"><span class="brand-name">JAMAL<small>Arabic</small></span></a>
     <nav class="nav" aria-label="Режимы">
       <a href="#abc" id="tab-abc">Алфавит</a>
+      <a href="#numbers" id="tab-numbers">Цифры</a>
       <a href="#grammar" id="tab-grammar">Правила</a>
       <a href="#verbs" id="tab-verbs">Глаголы</a>
       <a href="#tree" id="tab-tree">Созвездие</a>
@@ -694,6 +727,30 @@ main { padding-block: 6px 48px; }
       <div class="card abc-card" id="abc-card" aria-live="polite"></div>
     </div>
     <div class="card white abc-build" id="abc-build"></div>
+  </section>
+
+  <section class="nu" id="view-numbers" hidden>
+    <div class="abc-top">
+      <div class="card glass abc-grid-card">
+        <div class="root-head"><span class="eyebrow">Цифры · от 0 до 9</span><span class="counter">нажмите на цифру</span></div>
+        <div class="nu-grid" id="nu-grid"></div>
+        <div class="nu-tips">
+          <p><b>Слова — справа налево, а числа — слева направо</b>, как у нас: <span class="ar" lang="ar">٢٠٢٦</span> — это 2026.</p>
+          <p><b>Не перепутайте:</b> <span class="ar" lang="ar">٥</span> — это 5, а не ноль. <span class="ar" lang="ar">٠</span> — ноль, просто точка. <span class="ar" lang="ar">٦</span> — это 6, хотя похожа на нашу 7.</p>
+          <p><b>Где какие цифры:</b> в Египте, Саудовской Аравии, Ираке пишут <span class="ar" lang="ar">١٢٣</span>, а в Марокко, Алжире и Тунисе — привычные нам 1 2 3. Слова при этом одни и те же.</p>
+        </div>
+      </div>
+      <div class="card abc-card" id="nu-card" aria-live="polite"></div>
+    </div>
+    <div class="card white nu-any">
+      <div class="abc-sec-h"><span class="eyebrow">Любое число словами</span><small>от 0 до 9999</small></div>
+      <div class="nu-in">
+        <input id="nu-input" type="text" inputmode="numeric" enterkeyhint="done" maxlength="4" autocomplete="off" aria-label="Введите число от 0 до 9999">
+        <div class="picks" id="nu-picks"></div>
+      </div>
+      <div id="nu-out" aria-live="polite"></div>
+    </div>
+    <div class="gr-grid" id="nu-rules"></div>
   </section>
 
   <section class="gr" id="view-grammar" hidden>
@@ -889,14 +946,15 @@ main { padding-block: 6px 48px; }
   // ---------- Routing ----------
   function route() {
     const h = location.hash;
-    const v = h === "#find" || h === "#detective" ? "find" : h === "#tree" ? "tree" : h === "#grammar" ? "grammar" : h === "#verbs" ? "verbs" : "abc";
-    const VIEWS = ["abc", "grammar", "verbs", "tree", "find"];
+    const v = h === "#find" || h === "#detective" ? "find" : h === "#tree" ? "tree" : h === "#numbers" ? "numbers" : h === "#grammar" ? "grammar" : h === "#verbs" ? "verbs" : "abc";
+    const VIEWS = ["abc", "numbers", "grammar", "verbs", "tree", "find"];
     VIEWS.forEach(k => { $("#view-" + k).hidden = k !== v; });
     VIEWS.forEach(k => { const a = $("#tab-" + k); if (k === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const nav = $(".nav"), cur = $("#tab-" + v);
     if (nav.scrollWidth > nav.clientWidth) { const nr = nav.getBoundingClientRect(), cr = cur.getBoundingClientRect(); nav.scrollLeft += cr.left - nr.left - (nr.width - cr.width) / 2; }
     if (v === "tree") showRoot(true);
     else if (v === "abc") renderAlphabet();
+    else if (v === "numbers") renderNumbers();
     else if (v === "grammar") renderGrammar(false);
     else if (v === "verbs") renderVerbs(false);
     else if (!G || G.fresh) newRound();
@@ -1103,7 +1161,16 @@ main { padding-block: 6px 48px; }
   let AUDIO_KEYS = null, HUMAN = new Set();   // HUMAN: recorded by a person (record.html), stored as .m4a
   fetch("audio/index.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.keys) { AUDIO_KEYS = new Set(j.keys); HUMAN = new Set(j.human || []); } }).catch(() => {});
   const player = typeof Audio !== "undefined" ? new Audio() : null;
-  function playRecorded(text) {
+  let queue = [];                 // recordings still to play after the current one (long numbers)
+  if (player) player.addEventListener("ended", () => { if (queue.length) playRecorded(queue.shift(), true); });
+  // several recordings in a row: «тысяча» + «и сто» + «и пять»
+  function speakAll(list) {
+    const texts = list.map(pausal);
+    if (!player || !AUDIO_KEYS || !texts.every(t => AUDIO_KEYS.has(sayKey(t)))) { speakTTS(texts.join(" ")); return; }
+    playRecorded(texts[0]); queue = texts.slice(1);
+  }
+  function playRecorded(text, queued) {
+    if (!queued) queue = [];
     const k = sayKey(text);
     if (!player || !AUDIO_KEYS || !AUDIO_KEYS.has(k)) return false;
     slog("tap → mp3 " + k + " " + text);
@@ -1236,6 +1303,8 @@ main { padding-block: 6px 48px; }
     TOPICS.forEach(([t]) => { GR.t = t; for (let i = 0; i < 5; i++) { GR.poss = Math.min(i, POSS_NOUNS.length - 1); GR.cas = Math.min(i, CASE_NOUNS.length - 1); renderGrammar(false); scrape("#gr-body"); } });
     VERBS.forEach((V, i) => { group("Глагол «" + V.ru + "»"); TENSES.forEach(([t]) => [false, true].forEach(neg => { Object.assign(VB, { i, t, neg, dual: true }); renderVerbs(false); scrape("#vb-pick"); scrape("#vb-table"); })); });
     Object.assign(GR, gr); Object.assign(VB, vb);
+    group("Цифры и числа");
+    sayTexts4Numbers(add);
     group("Прочее");
     scrape("body");
     const pre = document.createElement("pre"); pre.id = "say-texts"; pre.textContent = JSON.stringify([...out]);
@@ -1711,6 +1780,183 @@ main { padding-block: 6px 48px; }
     const g = t.closest("[data-g]");
     if (g && t.dataset.i != null) { GR[g.dataset.g === "poss" ? "poss" : "cas"] = +t.dataset.i; renderGrammar(false); return; }
     if (t.dataset.say) sayIt(t.dataset.say);
+  });
+
+  // ---------- Numbers («Цифры») ----------
+  // m: counting form (also used with masculine nouns), f: form used with feminine nouns, look: how to remember the shape
+  const DIG = [
+    { m: "صِفْر", ru: "ноль", look: "Просто точка. От слова «сифр» произошли русские «цифра» и «шифр»." },
+    { m: "وَاحِد", f: "وَاحِدَة", ru: "один", look: "Палочка — почти как наша единица." },
+    { m: "اِثْنَانِ", f: "اِثْنَتَانِ", ru: "два", look: "Палочка с одним изгибом наверху." },
+    { m: "ثَلَاثَة", f: "ثَلَاث", ru: "три", look: "Как двойка, но зубцов наверху больше." },
+    { m: "أَرْبَعَة", f: "أَرْبَع", ru: "четыре", look: "Похожа на нашу тройку, отражённую в зеркале." },
+    { m: "خَمْسَة", f: "خَمْس", ru: "пять", look: "Кружок. Похож на наш ноль, но это пять!" },
+    { m: "سِتَّة", f: "سِتّ", ru: "шесть", look: "Похожа на нашу семёрку, но это шесть." },
+    { m: "سَبْعَة", f: "سَبْع", ru: "семь", look: "Галочка, открытая вверх, как буква V." },
+    { m: "ثَمَانِيَة", f: "ثَمَانِي", ru: "восемь", look: "Перевёрнутая семёрка — домик, открытый вниз." },
+    { m: "تِسْعَة", f: "تِسْع", ru: "девять", look: "Почти как наша девятка." }
+  ];
+  const TEEN = ["عَشَرَة", "أَحَدَ عَشَرَ", "اِثْنَا عَشَرَ", "ثَلَاثَةَ عَشَرَ", "أَرْبَعَةَ عَشَرَ", "خَمْسَةَ عَشَرَ", "سِتَّةَ عَشَرَ", "سَبْعَةَ عَشَرَ", "ثَمَانِيَةَ عَشَرَ", "تِسْعَةَ عَشَرَ"];
+  const TENS = ["", "", "عِشْرُونَ", "ثَلَاثُونَ", "أَرْبَعُونَ", "خَمْسُونَ", "سِتُّونَ", "سَبْعُونَ", "ثَمَانُونَ", "تِسْعُونَ"];
+  const HUND = ["", "مِئَة", "مِئَتَانِ", "ثَلَاثُمِئَة", "أَرْبَعُمِئَة", "خَمْسُمِئَة", "سِتُّمِئَة", "سَبْعُمِئَة", "ثَمَانِمِئَة", "تِسْعُمِئَة"];
+  const THOU = i => i === 1 ? "أَلْف" : i === 2 ? "أَلْفَانِ" : DIG[i].m + "ُ آلَاف";
+  const ORD = [["الأَوَّل", "первый"], ["الثَّانِي", "второй"], ["الثَّالِث", "третий"], ["الرَّابِع", "четвёртый"], ["الخَامِس", "пятый"],
+    ["السَّادِس", "шестой"], ["السَّابِع", "седьмой"], ["الثَّامِن", "восьмой"], ["التَّاسِع", "девятый"], ["العَاشِر", "десятый"]];
+  const arDigits = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  // Numbers are read in pause form: the very last short vowel is written but not said (عِشْرُونَ → «‘ишрӯн»)
+  const bare = s => s.replace(/[\u064B-\u0650]$/, "");
+  const trWa = w => w.startsWith("وَ") && w.length > 4 && !w.startsWith("وَاح") ? "ва-" + (w[2] === "ا" ? tr(w.slice(3)).replace(/^и/, "") : tr(w.slice(2))) : w[0] === "آ" ? "а̄" + tr(w.slice(1)) : tr(w);
+  const numTr = s => bare(s).replace(/([\u064E-\u0650])\u0651/g, "\u0651$1").split(" ").map(trWa).join(" ").replace("лй", "льй");   // doubling mark before the vowel, as trWord expects
+  const wa = s => "وَ" + s.replace(/^اِ/, "ا");          // the first vowel of اِثْنَان drops after «ва»
+  const under100 = n => n < 10 ? DIG[n].m : n < 20 ? TEEN[n - 10] : n % 10 ? DIG[n % 10].m + " " + wa(TENS[(n - n % 10) / 10]) : TENS[n / 10];
+  // what is said in one breath; longer numbers are played as several recordings in a row
+  function numChunks(n) {
+    const t = Math.floor(n / 1000), h = Math.floor(n % 1000 / 100), r = n % 100, out = [];
+    if (t) out.push(THOU(t));
+    if (h) out.push(HUND[h]);
+    if (r || !out.length) out.push(under100(r));
+    return out.map((s, i) => i ? wa(s) : s);
+  }
+  // [value, Arabic] in the order they are said: 148 → 100, 8, 40
+  function numParts(n) {
+    const t = Math.floor(n / 1000), h = Math.floor(n % 1000 / 100), r = n % 100, out = [];
+    if (t) out.push([t * 1000, THOU(t)]);
+    if (h) out.push([h * 100, HUND[h]]);
+    if (r > 20 && r % 10) out.push([r % 10, DIG[r % 10].m], [r - r % 10, TENS[(r - r % 10) / 10]]);
+    else if (r || !out.length) out.push([r, under100(r)]);
+    return out;
+  }
+  // For tools/make_audio.py: ة inside a number is just «а» (хамса ва-‘ишрӯн), so it is written out for the voice
+  const numVoice = s => { const v = bare(s).replace(/\u064E(\u0651?)\u0629(?= |$)/g, "\u064E$1\u0627"); return [/\u0627$/.test(v) ? v : pausal(v), "-10%", "exact", "tight"]; };
+  function sayTexts4Numbers(add) {
+    const one = (s, note) => add(bare(s), note, numVoice(s));
+    for (let i = 0; i < 100; i++) one(under100(i), String(i));
+    for (let i = 1; i < 10; i++) { one(HUND[i], String(i * 100)); one(THOU(i), String(i * 1000)); }
+    for (let i = 1; i < 100; i++) one(wa(under100(i)), "…и " + i);
+    for (let i = 1; i < 10; i++) one(wa(HUND[i]), "…и " + i * 100);
+    renderNumbers();
+    DIG.forEach((d, i) => { NU.d = i; renderDigit(false); document.querySelectorAll("#view-numbers [data-say]").forEach(b => add(b.dataset.say)); });
+    NU.d = 1;
+  }
+
+  const NU = { d: 1, n: 25 };
+  const nuRow = (ar, ru, o = {}) => grRow(o.html || ar, ru, (o.tr || numTr(ar)) + (o.note ? " · " + o.note : ""), { say: bare(ar.replace(/[؟.]/g, "")), ruHtml: o.ruHtml });
+  const numRow = (n, ar) => nuRow(ar, `${n} <span class="ar" lang="ar" style="color:var(--sun-deep);margin-left:8px">${arDigits(n)}</span>`, { ruHtml: true });
+  function digitExamples(i) {
+    if (i === 1) return [["كِتَابٌ وَاحِدٌ", "одна книга"], ["مَدْرَسَةٌ وَاحِدَةٌ", "одна школа"]];
+    if (i === 2) return [["كِتَابَانِ", "две книги"], ["مَدْرَسَتَانِ", "две школы"]];
+    return [[DIG[i].m + "ُ كُتُبٍ", `${DIG[i].ru} ${i < 5 ? "книги" : "книг"}`], [DIG[i].f + (i === 8 ? "" : "ُ") + " مَدَارِسَ", `${DIG[i].ru} ${i < 5 ? "школы" : "школ"}`]];
+  }
+  function renderDigit(animate) {
+    const i = NU.d, D = DIG[i];
+    let more = `<p class="abc-warn">Ноль нужен в счёте, телефонах и ценах. С предметами его не ставят.</p>`;
+    if (i) {
+      const [m, f] = digitExamples(i);
+      const why = i === 1 ? "Слово «один» стоит после предмета и совпадает с ним по роду."
+        : i === 2 ? "Отдельное слово «два» обычно не нужно: хватает окончания двойственного числа."
+        : `Наоборот, чем ждёшь: форма с ${arIn("ة")} — для мужского рода, без неё — для женского.`;
+      more = `<div class="abc-sec ${animate ? "enter" : ""}"><div class="abc-sec-h"><span class="eyebrow">Две формы</span><small>нажмите и слушайте</small></div>
+          <div class="abc-vow-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[[D.m, "мужская и для счёта"], [D.f, "женская"]].map(([a, t], k) => {
+            const label = i > 2 ? ["для счёта и мужского рода", "для женского рода"][k] : t;
+            return `<button class="abc-v" data-say="${esc(bare(a))}"><span class="ar" lang="ar">${a}</span><b>${esc(numTr(a))}</b><small style="text-align:center">${label}</small></button>`; }).join("")}</div></div>
+        <div class="abc-sec dk"><div class="abc-sec-h"><span class="eyebrow">С предметами</span></div>
+          <div class="gr-list">${nuRow(m[0], m[1], { note: "мужской род" })}${nuRow(f[0], f[1], { note: "женский род" })}</div></div>
+        <p class="abc-warn">${why}</p>`;
+    }
+    $("#nu-card").innerHTML = `<div class="abc-head ${animate ? "enter" : ""}">
+        <span class="abc-big ar" lang="ar">${arDigits(i)}</span>
+        <div><span class="eyebrow">Цифра ${i}</span><h2>${esc(D.ru)} <span class="ar" lang="ar">${D.m}</span></h2></div>
+        ${canSpeak ? `<button class="pop-btn ghost abc-say" data-say="${esc(bare(D.m))}" aria-label="Послушать">▶</button>` : ""}
+        <div class="abc-info"><p class="abc-sound">Читается: <b>${esc(numTr(D.m))}</b></p><p class="abc-desc">${esc(D.look)}</p></div>
+      </div>${more}`;
+  }
+  function renderAnyNumber() {
+    document.querySelectorAll("#nu-picks [data-n]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === NU.n));
+    if (NU.n == null) { $("#nu-out").innerHTML = `<p class="nu-hint">Введите число — покажу, как оно пишется и читается.</p>`; return; }
+    const n = NU.n, ch = numChunks(n), parts = numParts(n), r = n % 100;
+    const order = r > 20 && r % 10 ? `Сначала единицы, потом десятки: «${DIG[r % 10].ru} и ${["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"][(r - r % 10) / 10]}».` : "";
+    $("#nu-out").innerHTML = `<div class="nu-res"><span class="d ar" lang="ar">${arDigits(n)}</span>
+        <div class="txt"><span class="w ar" lang="ar">${ch.join(" ")}</span><small>${esc(ch.map(numTr).join(" "))}</small></div>
+        ${canSpeak ? `<button class="pop-btn" data-act="say" aria-label="Послушать число">▶</button>` : ""}</div>
+      ${parts.length > 1 ? `<div class="nu-parts">${parts.map(([v, a]) => `<button data-say="${esc(bare(a))}"><span class="ar" lang="ar">${a}</span><small>${v} · ${esc(numTr(a))}</small></button>`).join("")}</div>` : ""}
+      ${order || parts.length > 1 ? `<p class="nu-hint">${order} Все части соединяет ${arIn("وَ")} «ва» — «и».</p>` : ""}`;
+  }
+  function renderNumbers() {
+    $("#nu-grid").innerHTML = DIG.map((d, i) => `<button class="abc-tile" data-d="${i}" aria-pressed="${i === NU.d}" aria-label="${i}, ${d.ru}"><span class="ar" lang="ar">${arDigits(i)}</span><small>${i}</small></button>`).join("");
+    renderDigit(false);
+    $("#nu-input").value = NU.n == null ? "" : NU.n;
+    $("#nu-picks").innerHTML = [25, 148, 1001, 2026].map(n => `<button data-n="${n}">${n}</button>`).join("") + `<button data-act="random">Случайное</button>`;
+    renderAnyNumber();
+    if ($("#nu-rules").firstElementChild) return;          // static text
+    const hl = s => `<span class="hl">${s}</span>`;
+    $("#nu-rules").innerHTML = `<div class="card white gr-card">
+        <span class="eyebrow">От 10 до 19</span><h3>«Три-десять»</h3>
+        <p>Сначала единицы, потом ${arIn("عَشَرَ")} «‘ашар» — как наше «три-на-дцать». Числа 11 и 12 немного особенные.</p>
+        <div class="gr-list">${TEEN.map((a, i) => numRow(10 + i, a)).join("")}</div>
+      </div>
+      <div class="card glass gr-card">
+        <span class="eyebrow">Десятки, сотни, тысячи</span><h3>Круглые числа</h3>
+        <p>Десятки — это цифра с окончанием ${arIn("ـُونَ")} «-ӯн». Только 20 надо запомнить отдельно.</p>
+        <div class="gr-list">${[2, 3, 4, 5, 6, 7, 8, 9].map(i => numRow(i * 10, TENS[i])).join("")}${[1, 2, 3].map(i => numRow(i * 100, HUND[i])).join("")}${[1, 2, 3].map(i => numRow(i * 1000, THOU(i))).join("")}${numRow("1000000", "مِلْيُون")}</div>
+        <p class="note">Сто часто пишут по-старому: ${arIn("مِائَة")}. Лишний алиф не читается, всё равно «ми’а».</p>
+      </div>
+      <div class="card abc-card gr-card dk wide">
+        <span class="eyebrow">Главное правило · от 3 до 10</span><h3>Род наоборот</h3>
+        <p>В арабском ${arIn("ة")} обычно знак женского рода. Но с числами от 3 до 10 всё переворачивается: предмет <b>мужского</b> рода — число <b>с</b> ${arIn("ة")}, предмет <b>женского</b> рода — число <b>без</b> ${arIn("ة")}.</p>
+        <div class="gr-list">${nuRow("ثَلَاثَةُ كُتُبٍ", "три книги", { html: "ثَلَاثَ" + hl("ةُ") + " كُتُبٍ", note: "كِتَاب мужского рода → число с ة" })}${nuRow("ثَلَاثُ مَدَارِسَ", "три школы", { note: "مَدْرَسَة женского рода → число без ة" })}${nuRow("عَشَرَةُ أَقْلَامٍ", "десять ручек", { html: "عَشَرَ" + hl("ةُ") + " أَقْلَامٍ", note: "قَلَم мужского рода" })}${nuRow("عَشْرُ بَنَاتٍ", "десять девочек", { note: "بِنْت женского рода" })}</div>
+        <p class="note">Род смотрим по единственному числу: не ${arIn("كُتُب")} «книги», а ${arIn("كِتَاب")} «книга».</p>
+      </div>
+      <div class="card white gr-card">
+        <span class="eyebrow">Предмет после числа</span><h3>Книга, книги, книг</h3>
+        <p>Форма предмета зависит от числа:</p>
+        <p class="gr-sub">1 и 2</p>
+        <div class="gr-list">${nuRow("كِتَابٌ وَاحِدٌ", "одна книга", { note: "«один» после предмета" })}${nuRow("كِتَابَانِ", "две книги", { note: "число спрятано в окончании" })}</div>
+        <p class="gr-sub">3–10: множественное число, конец «-ин»</p>
+        <div class="gr-list">${nuRow("خَمْسَةُ كُتُبٍ", "пять книг")}</div>
+        <p class="gr-sub">11–99: единственное число, конец «-ан»</p>
+        <div class="gr-list">${nuRow("أَحَدَ عَشَرَ كِتَابًا", "одиннадцать книг")}${nuRow("عِشْرُونَ كِتَابًا", "двадцать книг")}</div>
+        <p class="gr-sub">100 и 1000: единственное число, конец «-ин»</p>
+        <div class="gr-list">${nuRow("مِئَةُ كِتَابٍ", "сто книг")}${nuRow("أَلْفُ كِتَابٍ", "тысяча книг")}</div>
+        <p class="note">В конце фразы это «-ин» обычно не произносят: пишется ${arIn("كُتُبٍ")}, слышится «кутуб».</p>
+      </div>
+      <div class="card glass gr-card">
+        <span class="eyebrow">Составные числа</span><h3>«Пять и двадцать»</h3>
+        <p>От 21 до 99 сначала называют единицы, потом десятки, а между ними ${arIn("وَ")} «ва» — «и». Сотни и тысячи идут впереди.</p>
+        <div class="gr-list">${[21, 25, 99].map(n => numRow(n, under100(n))).join("")}</div>
+        <p><b>Числа 11–19 и род.</b> В 11 и 12 обе части совпадают с предметом по роду. В 13–19 единицы — «наоборот», а «десять» — как предмет:</p>
+        <div class="gr-list">${nuRow("إِحْدَى عَشْرَةَ مَدْرَسَةً", "одиннадцать школ")}${nuRow("ثَلَاثَةَ عَشَرَ كِتَابًا", "тринадцать книг")}${nuRow("ثَلَاثَ عَشْرَةَ مَدْرَسَةً", "тринадцать школ")}</div>
+        <p class="note">Десятки, сотни и тысячи по родам не меняются. В строгой книжной речи у единиц слышно окончание: ${arIn("خَمْسَةٌ وَعِشْرُونَ")} «хамсатун ва-‘ишрӯн». В обычной — просто «хамса ва-‘ишрӯн».</p>
+      </div>
+      <div class="card glass gr-card">
+        <span class="eyebrow">Порядковые числа</span><h3>Первый, второй, третий</h3>
+        <p>Почти все построены по одной схеме: долгое «а̄» после первой буквы, «и» после второй. Здесь они с артиклем ${arIn("ال")}, как чаще всего и встречаются.</p>
+        <div class="gr-list">${ORD.map(([a, r]) => nuRow(a, r)).join("")}</div>
+        <p class="note">Род здесь обычный, не наоборот: к женскому слову добавляем ${arIn("ة")} — ${arIn("الثَّانِيَة")} «вторая». Исключение: «первая» — ${arIn("الأُولَى")} «аль-ӯла̄».</p>
+      </div>
+      <div class="card white gr-card">
+        <span class="eyebrow">В жизни</span><h3>Сколько? Который час?</h3>
+        <div class="gr-list">${nuRow("كَمْ؟", "Сколько?", { tr: "кам" })}${nuRow("كَمْ كِتَابًا؟", "Сколько книг?", { tr: "кам кита̄бан", note: "предмет в единственном числе" })}${nuRow("بِكَمْ هَذَا؟", "Сколько это стоит?", { tr: "бикам ха̄за̄" })}${nuRow("كَمِ السَّاعَةُ؟", "Который час?", { tr: "ками-с-са̄‘а" })}${nuRow("السَّاعَةُ الثَّالِثَةُ", "Три часа.", { tr: "ас-са̄‘ату-с-са̄лиса", note: "дословно «час третий»" })}${nuRow("عُمْرِي عِشْرُونَ سَنَةً", "Мне двадцать лет.", { tr: "‘умрӣ ‘ишрӯна сана", note: "дословно «мой возраст — двадцать лет»" })}${nuRow("نِصْف", "половина")}${nuRow("رُبْع", "четверть")}</div>
+        <p class="note">Для времени берут порядковые числа. Только «час дня» — ${arIn("السَّاعَةُ الوَاحِدَةُ")}, со словом «один».</p>
+      </div>`;
+  }
+  const setNumber = (n, typing) => { NU.n = n; if (!typing) $("#nu-input").value = n; renderAnyNumber(); };
+  $("#nu-input").addEventListener("input", e => {
+    const v = e.target.value.replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
+    if (v !== e.target.value) e.target.value = v;
+    setNumber(v === "" ? null : +v, true);
+  });
+  $("#nu-input").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+  $("#view-numbers").addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.d) {
+      NU.d = +t.dataset.d;
+      document.querySelectorAll("#nu-grid .abc-tile").forEach(b => b.setAttribute("aria-pressed", b === t));
+      renderDigit(true); sayIt(bare(DIG[NU.d].m));
+      if (matchMedia("(max-width: 960px)").matches) $("#nu-card").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest" });
+    } else if (t.dataset.n) setNumber(+t.dataset.n);
+    else if (t.dataset.act === "random") setNumber(Math.floor(Math.random() * [100, 1000, 10000][Math.floor(Math.random() * 3)]));
+    else if (t.dataset.act === "say") speakAll(numChunks(NU.n).map(bare));
+    else if (t.dataset.say) sayIt(t.dataset.say);
   });
 
   // ---------- Verbs («Глаголы») ----------
