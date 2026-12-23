@@ -257,7 +257,8 @@ main { padding-block: 6px 48px; }
   .nav a { flex: 1 0 auto; text-align: center; padding: 9px 14px; white-space: nowrap; }
 }
 @media (max-width: 560px) {
-  .nav a { padding: 9px 12px; font-size: 13.5px; }
+  .nav { gap: 0; }
+  .nav a { padding: 9px 2px; font-size: clamp(10px, 3.1vw, 13.5px); }   /* all five tabs fit */
   .abc-grid-card .counter { display: none; }
   .abc-grid { gap: 5px; }
   .abc-tile { border-radius: 12px; }
@@ -455,6 +456,7 @@ main { padding-block: 6px 48px; }
   .pl-t td { font-size: 12.5px; }
   .vb-head .ar { font-size: 40px; }
   .vb-head h2 { font-size: 30px; }
+  .vb-table .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 22px; }
   .vb-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .vb-list .ar { font-size: 21px; }
   .vb-list small { font-size: 10.5px; }
@@ -466,6 +468,22 @@ main { padding-block: 6px 48px; }
   .vb-how .chip { padding: 4px 10px; }
   .vb-how .chip .ar { font-size: 22px; }
   .vb-how .chip small { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .case-t { grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr); }
+  .case-n b { font-size: 15.5px; }
+  .case-n small { max-width: 92px; font-size: 11.5px; }
+}
+@media (max-width: 350px) {
+  .case-n b { font-size: 14px; }
+  .case-n small { max-width: 84px; }
+  .case-c .ar { font-size: 20px; }
+  .case-c small { font-size: 10px; }
+  .pl-t td { font-size: 11px; padding: 6px 2px; }
+  .pl-t td .ar { font-size: 16px; }
+  .pl-t th { letter-spacing: 0.06em; font-size: 10.5px; padding: 0 2px 6px; }
+  .vb-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vb-table .seg button { padding: 8px 4px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .gr-grid.enter > *, .vb-rows.enter { animation: none; } }
 /* Root card */
@@ -786,7 +804,14 @@ main { padding-block: 6px 48px; }
     return r.json();
   }
   let syncTimer = null;
-  const pushRemote = () => { if (REMOTE) callApi({ action: "save", progress: P }).catch(e => console.warn("sync failed", e)); };
+  // Nothing is sent until the server progress has been read and merged: otherwise a slow or failed load
+  // would let this device overwrite what is stored there.
+  let synced = false, loading = null;
+  const pushRemote = () => {
+    if (!REMOTE) return;
+    if (!synced) { loadRemote(); return; }
+    callApi({ action: "save", progress: P }).catch(e => console.warn("sync failed", e));
+  };
   const save = () => {
     try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
     if (!REMOTE) return;
@@ -795,7 +820,8 @@ main { padding-block: 6px 48px; }
   };
   // which words were already shown: keep the later number from this device and the server
   const mergeSeen = (a, b) => { const o = Object.assign({}, a || {}); Object.entries(b || {}).forEach(([k, v]) => { o[k] = Math.max(o[k] || 0, v); }); return o; };
-  async function loadRemote() {
+  const loadRemote = () => loading || (loading = readRemote().finally(() => { loading = null; }));
+  async function readRemote() {
     if (!REMOTE) return;
     try {
       const res = await callApi({ action: "load" });
@@ -809,9 +835,12 @@ main { padding-block: 6px 48px; }
           best: Math.max(P.best || 0, R.best || 0)
         });
       }
+      synced = true;
       save();
+      if (WORDS.length) { renderProgress(); if (!$("#view-tree").hidden) { drawTree(false); renderWord(); } }   // the answer came after the first render
     } catch (e) { console.warn("load failed", e); }
   }
+  const atMost = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && syncTimer) { clearTimeout(syncTimer); pushRemote(); } });
 
   // ---------- Which word comes next ----------
@@ -841,7 +870,7 @@ main { padding-block: 6px 48px; }
   const rootStr = r => r.letters.join(" ");
   const learnedIn = r => r.words.filter(w => P.learned[w.id]).length;
 
-  Promise.all([fetch("words.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), loadRemote()]).then(([db]) => {
+  Promise.all([fetch("words.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), atMost(2000, loadRemote())]).then(([db]) => {
     CATS = db.categories; ROOTS = db.roots;
     const LEGACY = {};
     ROOTS.forEach(r => { RBY[r.id] = r; r.words.forEach((w, i) => { w.id = w.id || `${r.id}-${i}`; w.root = r.id; if (w.legacy) LEGACY[w.legacy] = w.id; WORDS.push(w); WBY[w.id] = w; }); });
@@ -938,6 +967,7 @@ main { padding-block: 6px 48px; }
       if (Math.abs(y - cy) < clearY) y = cy + Math.sign(Math.sin(a) || 1) * clearY;
       return { w, x, y };
     });
+    if (small) spread(el, pts, r, cy);
     const starDy = small ? 34 : 40;
 
     let svg = "";
@@ -971,6 +1001,30 @@ main { padding-block: 6px 48px; }
       <div class="core-star" style="left:${f(cx)}px;top:${f(cy)}px"><span class="cal" lang="ar">${rootStr(r)}</span><small>${esc(r.meaning)}</small></div>
       ${nodes}<div class="pop" id="pop" hidden></div>`;
     if (S.word) showPop(false); else el.classList.remove("has-sel");
+  }
+  // Narrow screens: measure the words and move apart (up or down) those that would touch.
+  function spread(el, pts, r, cy) {
+    const box = document.createElement("div");
+    box.style.cssText = "position:absolute;inset:0;visibility:hidden";
+    box.innerHTML = pts.map(p => `<span class="node" style="animation:none"><span class="float" style="animation:none"><span class="st">${starFor(false)}</span><span class="ar" lang="ar">${p.w.ar}</span><span class="t">${esc(p.w.tr)}</span><span class="c">${esc(CATS[p.w.cat].name)}</span></span></span>`).join("");
+    el.appendChild(box);
+    [...box.children].forEach((n, i) => { pts[i].hw = n.offsetWidth / 2; pts[i].hh = n.offsetHeight / 2; });
+    box.remove();
+    const H = el.clientHeight;
+    for (let step = 0; step < 60; step++) {
+      let moved = false;
+      pts.forEach((a, i) => pts.slice(i + 1).forEach(b => {
+        const gap = a.hh + b.hh + 4 - Math.abs(a.y - b.y);
+        if (Math.abs(a.x - b.x) >= a.hw + b.hw || gap <= 0) return;
+        const [up, low] = a.y <= b.y ? [a, b] : [b, a];
+        up.y -= gap / 2; low.y += gap / 2; moved = true;
+      }));
+      pts.forEach(p => {                       // stay inside the card and off the root in the middle
+        p.y = Math.min(Math.max(p.y, p.hh + 44), H - p.hh - 44);
+        if (Math.abs(p.y - cy) < p.hh + 34) p.y = cy + (p.y < cy ? -1 : 1) * (p.hh + 34);
+      });
+      if (!moved) break;
+    }
   }
   const starFor = learned => learned ? STAR("#EBC48F", "#EBC48F") : STAR("none", "rgba(251,246,239,0.7)");
 
@@ -1260,9 +1314,9 @@ main { padding-block: 6px 48px; }
   // The letter with each vowel: short (fatha, kasra, damma), long, and with sukun after «а».
   // Alif carries no vowel of its own, so its row uses hamza on alif (أَ إِ أُ).
   const VOICE2 = "ar-IQ-BasselNeural";   // second free voice, only for sounds the main one mispronounces
-  // Letters read entirely by another voice (measured): the main one says "da" for ذَ and "ran" for رَ.
-  // Laith has the clearest ذ, but no rolled ر; Bassel rolls ر and adds no "n".
-  const LETTER_VOICE = { "ذ": "ar-SY-LaithNeural", "ر": VOICE2 };
+  // Letters read entirely by another voice (measured): the main one says "da" for ذَ and ظَ, and "ran" for رَ.
+  // Laith has the clearest ذ and ظ, but no rolled ر; Bassel rolls ر and adds no "n".
+  const LETTER_VOICE = { "ذ": "ar-SY-LaithNeural", "ظ": "ar-SY-LaithNeural", "ر": VOICE2 };
   function syllables(L) {
     const alif = L.c === "ا", c = alif ? "أ" : L.c, k = alif ? "" : L.s.split(/[ (\/]/)[0];
     const kasra = alif ? "إ" : c;
@@ -1278,11 +1332,13 @@ main { padding-block: 6px 48px; }
     const redo = { "ث": [0, 1, 2, 3, 4, 5, 6], "ج": [6], "ف": [6], "ه": [2, 5] }[L.c] || [];
     redo.forEach(i => rows[i][3].push(VOICE2));
     if (LETTER_VOICE[c]) rows.forEach(r => r[3].push(LETTER_VOICE[c], "exact"));   // "exact": the added sukun is what turned رَا into "ran"
+    else if ("خعحفمش".includes(c)) rows[3][3].push("exact");                        // same "n" after a long а, but the main voice is fine without the sukun
     // Vowels on their own: the main voice blurs them (أُ was not even "u"). "exact": keep this spelling, add no sukun.
     if (alif) ["أَا", "إِي", "أُو"].forEach((t, i) => {
       rows[i][3] = [t, "-30%", "short", VOICE2, "exact"];
       rows[i + 3][3] = [t, "-55%", VOICE2, "exact"];
     });
+    rows.slice(3, 6).forEach(r => r[3].push("trim"));   // slow recordings start with 0.4 s of silence
     return rows;
   }
   const A = { i: 1 };

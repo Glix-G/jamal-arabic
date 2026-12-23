@@ -60,9 +60,9 @@
     ]},
     { "id": "shrb", "letters": ["ش", "ر", "ب"], "meaning": "пить", "verified": true, "words": [
       {"id": "shrb-shariba", "legacy": "shrb-0", "ar": "شَرِبَ", "tr": "шариба", "ru": "он выпил", "pattern": "فَعِلَ", "cat": "verb"},
-      {"id": "shrb-sharab", "legacy": "shrb-1", "ar": "شَرَاب", "tr": "шараб", "ru": "напиток", "pattern": "فَعَال", "cat": "noun"},
+      {"id": "shrb-sharab", "legacy": "shrb-1", "ar": "شَرَاب", "tr": "шараб", "ru": "сироп, питьё", "pattern": "فَعَال", "cat": "noun"},
       {"id": "shrb-sharib", "legacy": "shrb-2", "ar": "شَارِب", "tr": "шариб", "ru": "пьющий", "pattern": "فَاعِل", "cat": "doer"},
-      {"id": "shrb-mashrub", "legacy": "shrb-3", "ar": "مَشْرُوب", "tr": "машруб", "ru": "напиток (то, что пьют)", "pattern": "مَفْعُول", "cat": "object"}
+      {"id": "shrb-mashrub", "legacy": "shrb-3", "ar": "مَشْرُوب", "tr": "машруб", "ru": "напиток", "pattern": "مَفْعُول", "cat": "object"}
     ]},
     { "id": "akl", "letters": ["أ", "ك", "ل"], "meaning": "есть, кушать", "verified": true, "words": [
       {"id": "akl-akala", "legacy": "akl-0", "ar": "أَكَلَ", "tr": "акала", "ru": "он съел", "pattern": "فَعَلَ", "cat": "verb"},
@@ -92,12 +92,14 @@
     { "id": "dhl", "letters": ["د", "خ", "ل"], "meaning": "входить", "verified": true, "words": [
       {"id": "dhl-dahalya", "legacy": "dhl-0", "ar": "دَخَلَ", "tr": "дахаля", "ru": "он вошёл", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "dhl-duhul", "legacy": "dhl-1", "ar": "دُخُول", "tr": "духуль", "ru": "вход (действие)", "pattern": "فُعُول", "cat": "noun"},
-      {"id": "dhl-madhal", "legacy": "dhl-2", "ar": "مَدْخَل", "tr": "мадхаль", "ru": "вход (место)", "pattern": "مَفْعَل", "cat": "place"}
+      {"id": "dhl-madhal", "legacy": "dhl-2", "ar": "مَدْخَل", "tr": "мадхаль", "ru": "вход (место)", "pattern": "مَفْعَل", "cat": "place"},
+      {"id": "dhl-dahil", "ar": "دَاخِل", "tr": "дахиль", "ru": "внутренняя часть", "pattern": "فَاعِل", "cat": "noun", "hint": "Долгое «а̄» после первой буквы корня — здесь место внутри: «то, что вошло внутрь»."}
     ]},
     { "id": "hrj", "letters": ["خ", "ر", "ج"], "meaning": "выходить", "verified": true, "words": [
       {"id": "hrj-haradzha", "legacy": "hrj-0", "ar": "خَرَجَ", "tr": "хараджа", "ru": "он вышел", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "hrj-hurudzh", "legacy": "hrj-1", "ar": "خُرُوج", "tr": "хурудж", "ru": "выход (действие)", "pattern": "فُعُول", "cat": "noun"},
-      {"id": "hrj-mahradzh", "legacy": "hrj-2", "ar": "مَخْرَج", "tr": "махрадж", "ru": "выход (место)", "pattern": "مَفْعَل", "cat": "place"}
+      {"id": "hrj-mahradzh", "legacy": "hrj-2", "ar": "مَخْرَج", "tr": "махрадж", "ru": "выход (место)", "pattern": "مَفْعَل", "cat": "place"},
+      {"id": "hrj-muhridzh", "ar": "مُخْرِج", "tr": "мухридж", "ru": "режиссёр", "pattern": "مُفْعِل", "cat": "doer", "hint": "«му-» в начале и «и» перед последней буквой — тот, кто делает: «выводит» спектакль или фильм к зрителю."}
     ]},
     { "id": "qra", "letters": ["ق", "ر", "أ"], "meaning": "читать", "verified": true, "words": [
       {"id": "qra-karaa", "legacy": "qra-0", "ar": "قَرَأَ", "tr": "кара’а", "ru": "он прочитал", "pattern": "فَعَلَ", "cat": "verb"},
@@ -116,7 +118,8 @@
     { "id": "nzl", "letters": ["ن", "ز", "ل"], "meaning": "спускаться, останавливаться", "verified": true, "words": [
       {"id": "nzl-nazalya", "legacy": "nzl-0", "ar": "نَزَلَ", "tr": "назаля", "ru": "он спустился, остановился", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "nzl-nuzul", "legacy": "nzl-1", "ar": "نُزُول", "tr": "нузуль", "ru": "спуск", "pattern": "فُعُول", "cat": "noun"},
-      {"id": "nzl-manzil", "legacy": "nzl-2", "ar": "مَنْزِل", "tr": "манзиль", "ru": "дом (где останавливаются)", "pattern": "مَفْعِل", "cat": "place"}
+      {"id": "nzl-manzil", "legacy": "nzl-2", "ar": "مَنْزِل", "tr": "манзиль", "ru": "дом (где останавливаются)", "pattern": "مَفْعِل", "cat": "place"},
+      {"id": "nzl-nazil", "ar": "نَازِل", "tr": "назиль", "ru": "спускающийся", "pattern": "فَاعِل", "cat": "doer"}
     ]},
     { "id": "hfz", "letters": ["ح", "ف", "ظ"], "meaning": "хранить, запоминать", "verified": true, "words": [
       {"id": "hfz-hafiza", "legacy": "hfz-0", "ar": "حَفِظَ", "tr": "хафиза", "ru": "он сохранил, выучил наизусть", "pattern": "فَعِلَ", "cat": "verb"},
@@ -147,7 +150,8 @@
     { "id": "sgr", "letters": ["ص", "غ", "ر"], "meaning": "быть маленьким", "verified": true, "words": [
       {"id": "sgr-sagura", "legacy": "sgr-0", "ar": "صَغُرَ", "tr": "сагура", "ru": "он уменьшился", "pattern": "فَعُلَ", "cat": "verb"},
       {"id": "sgr-sagir", "legacy": "sgr-1", "ar": "صَغِير", "tr": "сагир", "ru": "маленький", "pattern": "فَعِيل", "cat": "quality"},
-      {"id": "sgr-asgar", "legacy": "sgr-2", "ar": "أَصْغَر", "tr": "асгар", "ru": "меньше, младший", "pattern": "أَفْعَل", "cat": "quality"}
+      {"id": "sgr-asgar", "legacy": "sgr-2", "ar": "أَصْغَر", "tr": "асгар", "ru": "меньше, младший", "pattern": "أَفْعَل", "cat": "quality"},
+      {"id": "sgr-sigar", "ar": "صِغَر", "tr": "сыгар", "ru": "малый размер", "pattern": "فِعَل", "cat": "noun", "hint": "Короткая форма без приставок — здесь само свойство: малость, малый размер."}
     ]},
     { "id": "jml", "letters": ["ج", "م", "ل"], "meaning": "быть красивым", "verified": true, "words": [
       {"id": "jml-dzhamulya", "legacy": "jml-0", "ar": "جَمُلَ", "tr": "джамуля", "ru": "он был красив", "pattern": "فَعُلَ", "cat": "verb"},
@@ -158,7 +162,8 @@
     { "id": "rkb", "letters": ["ر", "ك", "ب"], "meaning": "ехать верхом, садиться в транспорт", "verified": true, "words": [
       {"id": "rkb-rakiba", "legacy": "rkb-0", "ar": "رَكِبَ", "tr": "ракиба", "ru": "он сел (на транспорт), поехал", "pattern": "فَعِلَ", "cat": "verb"},
       {"id": "rkb-rukub", "legacy": "rkb-1", "ar": "رُكُوب", "tr": "рукуб", "ru": "езда", "pattern": "فُعُول", "cat": "noun"},
-      {"id": "rkb-rakib", "legacy": "rkb-2", "ar": "رَاكِب", "tr": "ракиб", "ru": "пассажир, всадник", "pattern": "فَاعِل", "cat": "doer"}
+      {"id": "rkb-rakib", "legacy": "rkb-2", "ar": "رَاكِب", "tr": "ракиб", "ru": "пассажир, всадник", "pattern": "فَاعِل", "cat": "doer"},
+      {"id": "rkb-markab", "ar": "مَرْكَب", "tr": "маркаб", "ru": "лодка, судно", "pattern": "مَفْعَل", "cat": "place", "hint": "«ма-» в начале — место: «то, на чём едут», лодка или судно."}
     ]},
     { "id": "gsl", "letters": ["غ", "س", "ل"], "meaning": "мыть", "verified": true, "words": [
       {"id": "gsl-gasalya", "legacy": "gsl-0", "ar": "غَسَلَ", "tr": "гасаля", "ru": "он помыл", "pattern": "فَعَلَ", "cat": "verb"},
@@ -188,7 +193,8 @@
     { "id": "fhm", "letters": ["ف", "ه", "م"], "meaning": "понимать", "verified": true, "words": [
       {"id": "fhm-fahima", "legacy": "fhm-0", "ar": "فَهِمَ", "tr": "фахима", "ru": "он понял", "pattern": "فَعِلَ", "cat": "verb"},
       {"id": "fhm-fahm", "legacy": "fhm-1", "ar": "فَهْم", "tr": "фахм", "ru": "понимание", "pattern": "فَعْل", "cat": "noun"},
-      {"id": "fhm-mafhum", "legacy": "fhm-2", "ar": "مَفْهُوم", "tr": "мафхум", "ru": "понятие (то, что понято)", "pattern": "مَفْعُول", "cat": "object"}
+      {"id": "fhm-mafhum", "legacy": "fhm-2", "ar": "مَفْهُوم", "tr": "мафхум", "ru": "понятие (то, что понято)", "pattern": "مَفْعُول", "cat": "object"},
+      {"id": "fhm-fahim", "ar": "فَاهِم", "tr": "фахим", "ru": "понимающий", "pattern": "فَاعِل", "cat": "doer"}
     ]},
     { "id": "hsb", "letters": ["ح", "س", "ب"], "meaning": "считать", "verified": true, "words": [
       {"id": "hsb-hasaba", "legacy": "hsb-0", "ar": "حَسَبَ", "tr": "хасаба", "ru": "он посчитал", "pattern": "فَعَلَ", "cat": "verb"},
@@ -226,7 +232,8 @@
     { "id": "frh", "letters": ["ف", "ر", "ح"], "meaning": "радоваться", "verified": true, "words": [
       {"id": "frh-fariha", "ar": "فَرِحَ", "tr": "фариха", "ru": "он обрадовался", "pattern": "فَعِلَ", "cat": "verb"},
       {"id": "frh-farah", "ar": "فَرَح", "tr": "фарах", "ru": "радость", "pattern": "فَعَل", "cat": "noun"},
-      {"id": "frh-farhan", "ar": "فَرْحَان", "tr": "фархан", "ru": "радостный", "pattern": "فَعْلَان", "cat": "quality"}
+      {"id": "frh-farhan", "ar": "فَرْحَان", "tr": "фархан", "ru": "радостный", "pattern": "فَعْلَان", "cat": "quality"},
+      {"id": "frh-mufrih", "ar": "مُفْرِح", "tr": "муфрих", "ru": "радующий", "pattern": "مُفْعِل", "cat": "quality", "hint": "«му-» в начале и «и» перед последней буквой — тот или то, что вызывает действие: приносит радость."}
     ]},
     { "id": "dhk", "letters": ["ض", "ح", "ك"], "meaning": "смеяться", "verified": true, "words": [
       {"id": "dhk-dahika", "ar": "ضَحِكَ", "tr": "дахика", "ru": "он засмеялся", "pattern": "فَعِلَ", "cat": "verb"},
@@ -237,7 +244,8 @@
     { "id": "lbs", "letters": ["ل", "ب", "س"], "meaning": "надевать, носить одежду", "verified": true, "words": [
       {"id": "lbs-labisa", "ar": "لَبِسَ", "tr": "лабиса", "ru": "он надел", "pattern": "فَعِلَ", "cat": "verb"},
       {"id": "lbs-libas", "ar": "لِبَاس", "tr": "либас", "ru": "одежда", "pattern": "فِعَال", "cat": "noun"},
-      {"id": "lbs-labis", "ar": "لَابِس", "tr": "лабис", "ru": "одетый, носящий", "pattern": "فَاعِل", "cat": "doer"}
+      {"id": "lbs-labis", "ar": "لَابِس", "tr": "лабис", "ru": "одетый, носящий", "pattern": "فَاعِل", "cat": "doer"},
+      {"id": "lbs-malbus", "ar": "مَلْبُوس", "tr": "мальбус", "ru": "ношеный", "pattern": "مَفْعُول", "cat": "object"}
     ]},
     { "id": "rje", "letters": ["ر", "ج", "ع"], "meaning": "возвращаться", "verified": true, "words": [
       {"id": "rje-radzhaa", "ar": "رَجَعَ", "tr": "раджа‘а", "ru": "он вернулся", "pattern": "فَعَلَ", "cat": "verb"},
@@ -248,7 +256,8 @@
     { "id": "bhth", "letters": ["ب", "ح", "ث"], "meaning": "искать, исследовать", "verified": true, "words": [
       {"id": "bhth-bahasa", "ar": "بَحَثَ", "tr": "бахаса", "ru": "он искал", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "bhth-bahs", "ar": "بَحْث", "tr": "бахс", "ru": "поиск, исследование", "pattern": "فَعْل", "cat": "noun"},
-      {"id": "bhth-bahis", "ar": "بَاحِث", "tr": "бахис", "ru": "исследователь", "pattern": "فَاعِل", "cat": "doer"}
+      {"id": "bhth-bahis", "ar": "بَاحِث", "tr": "бахис", "ru": "исследователь", "pattern": "فَاعِل", "cat": "doer"},
+      {"id": "bhth-mabhas", "ar": "مَبْحَث", "tr": "мабхас", "ru": "тема исследования", "pattern": "مَفْعَل", "cat": "noun", "hint": "«ма-» в начале — обычно место, а здесь тема: «то, где ищут»."}
     ]},
     { "id": "hml", "letters": ["ح", "م", "ل"], "meaning": "нести", "verified": true, "words": [
       {"id": "hml-hamalya", "ar": "حَمَلَ", "tr": "хамаля", "ru": "он понёс", "pattern": "فَعَلَ", "cat": "verb"},
@@ -265,12 +274,14 @@
     { "id": "sdq", "letters": ["ص", "د", "ق"], "meaning": "говорить правду", "verified": true, "words": [
       {"id": "sdq-sadaka", "ar": "صَدَقَ", "tr": "садака", "ru": "он сказал правду", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "sdq-sydk", "ar": "صِدْق", "tr": "сыдк", "ru": "правдивость, искренность", "pattern": "فِعْل", "cat": "noun"},
-      {"id": "sdq-sadyk", "ar": "صَدِيق", "tr": "садык", "ru": "друг", "pattern": "فَعِيل", "cat": "doer", "hint": "Долгое «ӣ» перед последней буквой — здесь человек: друг, «тот, кто искренен с тобой»."}
+      {"id": "sdq-sadyk", "ar": "صَدِيق", "tr": "садык", "ru": "друг", "pattern": "فَعِيل", "cat": "doer", "hint": "Долгое «ӣ» перед последней буквой — здесь человек: друг, «тот, кто искренен с тобой»."},
+      {"id": "sdq-sadik", "ar": "صَادِق", "tr": "садик", "ru": "искренний", "pattern": "فَاعِل", "cat": "doer"}
     ]},
     { "id": "hdm", "letters": ["خ", "د", "م"], "meaning": "служить", "verified": true, "words": [
       {"id": "hdm-hadama", "ar": "خَدَمَ", "tr": "хадама", "ru": "он служил", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "hdm-hidma", "ar": "خِدْمَة", "tr": "хидма", "ru": "служба, услуга", "pattern": "فِعْلَة", "cat": "noun"},
-      {"id": "hdm-hadim", "ar": "خَادِم", "tr": "хадим", "ru": "слуга", "pattern": "فَاعِل", "cat": "doer"}
+      {"id": "hdm-hadim", "ar": "خَادِم", "tr": "хадим", "ru": "слуга", "pattern": "فَاعِل", "cat": "doer"},
+      {"id": "hdm-mahdum", "ar": "مَخْدُوم", "tr": "махдум", "ru": "господин (кому служат)", "pattern": "مَفْعُول", "cat": "object"}
     ]},
     { "id": "tlb", "letters": ["ط", "ل", "ب"], "meaning": "просить, требовать", "verified": true, "words": [
       {"id": "tlb-talaba", "ar": "طَلَبَ", "tr": "талаба", "ru": "он попросил", "pattern": "فَعَلَ", "cat": "verb"},
@@ -337,12 +348,14 @@
     { "id": "qte", "letters": ["ق", "ط", "ع"], "meaning": "резать", "verified": true, "words": [
       {"id": "qte-kataa", "ar": "قَطَعَ", "tr": "ката‘а", "ru": "он отрезал", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "qte-kyta", "ar": "قِطْعَة", "tr": "кыт‘а", "ru": "кусок", "pattern": "فِعْلَة", "cat": "noun"},
-      {"id": "qte-maktu", "ar": "مَقْطُوع", "tr": "макту‘", "ru": "отрезанный", "pattern": "مَفْعُول", "cat": "object"}
+      {"id": "qte-maktu", "ar": "مَقْطُوع", "tr": "макту‘", "ru": "отрезанный", "pattern": "مَفْعُول", "cat": "object"},
+      {"id": "qte-kati", "ar": "قَاطِع", "tr": "кати‘", "ru": "режущий", "pattern": "فَاعِل", "cat": "doer"}
     ]},
     { "id": "njh", "letters": ["ن", "ج", "ح"], "meaning": "добиться успеха", "verified": true, "words": [
       {"id": "njh-nadzhaha", "ar": "نَجَحَ", "tr": "наджаха", "ru": "он добился успеха, сдал экзамен", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "njh-nadzhah", "ar": "نَجَاح", "tr": "наджах", "ru": "успех", "pattern": "فَعَال", "cat": "noun"},
-      {"id": "njh-nadzhih", "ar": "نَاجِح", "tr": "наджих", "ru": "успешный", "pattern": "فَاعِل", "cat": "doer"}
+      {"id": "njh-nadzhih", "ar": "نَاجِح", "tr": "наджих", "ru": "успешный", "pattern": "فَاعِل", "cat": "doer"},
+      {"id": "njh-indzhah", "ar": "إِنْجَاح", "tr": "инджах", "ru": "доведение до успеха", "pattern": "إِفْعَال", "cat": "noun"}
     ]},
     { "id": "hdr", "letters": ["ح", "ض", "ر"], "meaning": "присутствовать", "verified": true, "words": [
       {"id": "hdr-hadara", "ar": "حَضَرَ", "tr": "хадара", "ru": "он пришёл, присутствовал", "pattern": "فَعَلَ", "cat": "verb"},
@@ -368,7 +381,8 @@
     { "id": "sbr", "letters": ["ص", "ب", "ر"], "meaning": "терпеть", "verified": true, "words": [
       {"id": "sbr-sabara", "ar": "صَبَرَ", "tr": "сабара", "ru": "он терпел", "pattern": "فَعَلَ", "cat": "verb"},
       {"id": "sbr-sabr", "ar": "صَبْر", "tr": "сабр", "ru": "терпение", "pattern": "فَعْل", "cat": "noun"},
-      {"id": "sbr-sabir", "ar": "صَابِر", "tr": "сабир", "ru": "терпеливый", "pattern": "فَاعِل", "cat": "doer"}
+      {"id": "sbr-sabir", "ar": "صَابِر", "tr": "сабир", "ru": "терпеливый", "pattern": "فَاعِل", "cat": "doer"},
+      {"id": "sbr-sabbar", "ar": "صَبَّار", "tr": "саббар", "ru": "кактус", "pattern": "فَعَّال", "cat": "noun", "hint": "Удвоенная средняя буква и долгое «а̄» — обычно «очень такой». Кактус очень терпелив: долго живёт без воды."}
     ]},
     { "id": "mlk", "letters": ["م", "ل", "ك"], "meaning": "владеть", "verified": true, "words": [
       {"id": "mlk-malaka", "ar": "مَلَكَ", "tr": "малака", "ru": "он владел", "pattern": "فَعَلَ", "cat": "verb"},
