@@ -762,6 +762,29 @@ body.focus .sub { display: none; }
 .wr-sky::before, .wr-sky::after { content: ""; position: absolute; border-radius: 50%; }
 .wr-sky::before { left: -30%; bottom: -8%; width: 110%; height: 34%; background: #CF8648; }
 .wr-sky::after { right: -35%; bottom: -14%; width: 150%; height: 38%; background: linear-gradient(180deg, #EBC48F, #D49B5C); }
+/* New Year behind the camel in the suit: night, snow on the dunes, a tree and presents (camel/scene-*.webp are made by tools/camel3d/newyear.py) */
+.wr-ny, .wr-ny * { position: absolute; pointer-events: none; }
+.wr-ny { inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s;
+  background: radial-gradient(ellipse 60% 46% at 70% 56%, rgba(255,205,120,0.38), transparent), linear-gradient(180deg, #2A0B18 0%, #571A2C 40%, #94404A 68%, #D08A78 82%); }
+.wr-stage.ny .wr-ny { opacity: 1; visibility: visible; transition: opacity 0.5s; }
+.wr-ny .hill { border-radius: 50%; }
+.wr-ny .hill.far { left: -30%; bottom: 40px; width: 110%; height: 190px; background: linear-gradient(180deg, #DDBFC4, #B98F9B); }
+.wr-ny .hill.near { left: -25%; bottom: -80px; width: 150%; height: 260px; background: linear-gradient(180deg, #FFFAF3, #EBD9D6 60%, #D9BFC0); }
+.wr-ny .tree, .wr-ny .gifts { background: center bottom / contain no-repeat; filter: drop-shadow(0 6px 5px rgba(63,16,26,0.28)); }
+.wr-ny .tree { right: max(-5%, calc(50% - 300px)); bottom: 128px; height: 436px; aspect-ratio: 0.77; }
+.wr-ny .gifts { left: max(5%, calc(50% - 270px)); bottom: 128px; height: 128px; aspect-ratio: 1.15; }
+.wr-stage.ny .tree { background-image: url(camel/scene-tree.webp); }
+.wr-stage.ny .gifts { background-image: url(camel/scene-gifts.webp); }
+.wr-ny .snow { left: 0; right: 0; top: -240px; bottom: 0; background-size: 240px 240px; animation: wr-snow 16s linear infinite; background-image:
+  radial-gradient(circle at 30px 40px, #fff 0 1.6px, transparent 2.4px), radial-gradient(circle at 150px 90px, #fff 0 2.2px, transparent 3px), radial-gradient(circle at 90px 170px, #fff 0 1.3px, transparent 2px), radial-gradient(circle at 210px 210px, #fff 0 1.8px, transparent 2.6px); }
+.wr-ny .snow.slow { opacity: 0.55; background-size: 160px 160px; top: -160px; animation: wr-snow-slow 19s linear infinite; background-image:
+  radial-gradient(circle at 20px 120px, #fff 0 1px, transparent 1.7px), radial-gradient(circle at 80px 30px, #fff 0 1.2px, transparent 1.9px), radial-gradient(circle at 135px 85px, #fff 0 0.9px, transparent 1.6px); }
+.wr-ny .fall { inset: 0; -webkit-mask-image: linear-gradient(transparent 100px, #000 150px); mask-image: linear-gradient(transparent 100px, #000 150px); }      /* no snow over the words at the top */
+.wr-stage.ny .wr-turn { bottom: auto; top: 136px; }
+.wr-stage.ny .wr-bar { box-shadow: 0 10px 26px -12px rgba(63,16,26,0.45); }
+@keyframes wr-snow { to { transform: translateY(240px); } }
+@keyframes wr-snow-slow { to { transform: translateY(160px); } }
+.wr-stage:not(.ny) .snow { animation: none; }
 .wr-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 0; }
 .wr-top .eyebrow { color: rgba(251,246,239,0.75); }
 .wr-sum { font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; }
@@ -809,6 +832,7 @@ body.focus .sub { display: none; }
   .node.learned svg path, .node[aria-pressed="true"] .st svg path, .brand .logo { filter: none; }
   .sky .tw { animation: none; }
 }
+@media (max-width: 960px) { .wr-ny .tree { height: 294px; bottom: 122px; } .wr-ny .gifts { height: 92px; bottom: 122px; } .wr-ny .hill.near { bottom: -100px; } .wr-ny .hill.far { bottom: 10px; } }
 @media (max-width: 960px) { .wr { grid-template-columns: minmax(0, 1fr); } .wr-stage { height: 540px; } .wr-stage.has-suit { height: 594px; } }
 @media (max-width: 560px) {
   .wr-stage { height: 486px; } .wr-stage.has-suit { height: 540px; }
@@ -820,7 +844,7 @@ body.focus .sub { display: none; }
   .wr-bar { margin: 0 8px 10px; height: 108px; padding: 6px 8px 6px 10px; gap: 6px; } .wr-bar .w { gap: 6px; } .wr-bar small { font-size: 12px; line-height: 1.2; }
   .wr-bar .pop-btn { width: 34px; height: 34px; font-size: 12px; } .wr-bar .pill { padding: 10px 11px; font-size: 13px; } .wr-bar .ar { line-height: 1.35; }
 }
-@media (prefers-reduced-motion: reduce) { .purse .plus { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wr-ny .snow { animation: none; } .purse .plus { animation: none; } }
 
 /* Roots sheet */
 .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(63,16,26,0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
@@ -1064,6 +1088,7 @@ body.focus .sub { display: none; }
   <section class="wr" id="view-camel" hidden>
     <div class="wr-stage">
       <div class="wr-sky" aria-hidden="true"></div>
+      <div class="wr-ny" id="wr-ny" aria-hidden="true"><i class="fall"><i class="snow slow"></i></i><i class="hill far"></i><i class="hill near"></i><i class="tree"></i><i class="gifts"></i><i class="fall"><i class="snow"></i></i></div>
       <div class="wr-top"><span class="eyebrow">Мой верблюд</span><span class="wr-sum" id="wr-sum"></span></div>
       <div class="wr-suit" id="wr-suit" role="group" aria-label="Наряд верблюда" hidden><button data-suit="0">Мой наряд</button><button data-suit="1">Санта</button></div>
       <button class="wr-camel" id="wr-camel" aria-label="Верблюд: нажмите, чтобы погладить, проведите в сторону, чтобы повернуть"></button>
@@ -1537,6 +1562,7 @@ window.JAMAL_CONFIG = {
     CM.draw($("#wr-camel"), show); $("#wr-turn").hidden = !spin.update(show);
     $("#wr-suit").hidden = !CM.SEASON.on; $(".wr-stage").classList.toggle("has-suit", CM.SEASON.on);
     $("#wr-suit").querySelectorAll("button").forEach(n => n.setAttribute("aria-pressed", String((n.dataset.suit === "1") === (show.body === CM.SEASON.look.body))));
+    $(".wr-stage").classList.toggle("ny", CM.SEASON.on && show.body === CM.SEASON.look.body);      // the New Year scene comes and goes with the suit
     $("#wr-sum").innerHTML = `<i class="coin"></i>${b}`;
     $("#wr-count").textContent = `${CM.ITEMS.filter(i => has(i.id)).length} из ${CM.ITEMS.length} вещей`;
     $("#wr-tabs").innerHTML = CM.SLOTS.map(([id, name]) => `<button data-slot="${id}" aria-pressed="${id === W.slot}">${name}</button>`).join("");
