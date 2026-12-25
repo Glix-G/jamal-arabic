@@ -77,7 +77,7 @@
     { id: "lantern", slot: "hand", price: 240, ar: "فَانُوس", tr: "фа̄нӯс", ru: "фонарь" },
     { id: "oud", slot: "hand", price: 300, ar: "عُود", tr: "‘ӯд", ru: "уд, струнный инструмент" }
   ];
-  // The suit is put on every camel once. From the day "until" it leaves the shop and the camels by itself.
+  // Every camel wears the suit until the learner switches to their own outfit (P.santa in index.html). From the day "until" it leaves the shop and the camels by itself.
   // Next year: a new id and new dates are enough.
   const SEASON = { id: "ny2027", from: new Date(2026, 11, 20), until: new Date(2027, 0, 15), last: "до 14 января", look: { head: "ny_hat", body: "ny_coat", feet: "ny_boots" } };
   SEASON.on = Date.now() >= +SEASON.from && Date.now() < +SEASON.until;

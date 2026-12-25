@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="camel.css">
+<link rel="stylesheet" href="camel.css?v=a89cbde0">
 <style>
 /* Layout: sand-and-wine bento — a mihrab arch holding a tree of life (left), soft glass cards + black pills (right). Single deliberate light look. */
 :root {
@@ -590,6 +590,10 @@ main { padding-block: 6px 48px; }
 .wr-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 0; }
 .wr-top .eyebrow { color: rgba(251,246,239,0.75); }
 .wr-sum { font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; }
+.wr-suit { position: relative; flex: none; align-self: center; display: flex; gap: 4px; margin: 12px 0 2px; padding: 4px; border-radius: 999px; background: rgba(251,246,239,0.14); }
+.wr-suit[hidden] { display: none; }
+.wr-suit button { border: 0; background: none; color: var(--cream); font: inherit; font-size: 15px; font-weight: 500; line-height: 1; padding: 11px 18px; border-radius: 999px; cursor: pointer; }
+.wr-suit button[aria-pressed="true"] { background: var(--cream); color: var(--wine); }
 .wr-camel { position: relative; flex: 1; min-height: 0; border: 0; background: none; padding: 4px 0 6px; cursor: pointer; border-radius: 24px; -webkit-tap-highlight-color: transparent; }
 .wr-bar { position: relative; flex: none; box-sizing: border-box; height: 104px; margin: 0 14px 14px; padding: 8px 12px 8px 18px; border-radius: 22px; background: rgba(251,246,239,0.95); color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .wr-bar .w { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -622,9 +626,9 @@ main { padding-block: 6px 48px; }
 .buddy { position: relative; z-index: 1; width: 104px; height: 129px; margin: -14px auto -22px; pointer-events: none; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
 .buddy .camel { overflow: hidden; }
 @media (max-width: 1180px) { header.top .wrap { flex-wrap: wrap; } .purse { order: 1; } .nav { order: 2; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .nav a { white-space: nowrap; flex: none; } }
-@media (max-width: 960px) { .wr { grid-template-columns: minmax(0, 1fr); } .wr-stage { height: 540px; } }
+@media (max-width: 960px) { .wr { grid-template-columns: minmax(0, 1fr); } .wr-stage { height: 540px; } .wr-stage.has-suit { height: 594px; } }
 @media (max-width: 560px) {
-  .wr-stage { height: 486px; }
+  .wr-stage { height: 486px; } .wr-stage.has-suit { height: 540px; }
   .wr-grid { grid-template-columns: 1fr 1fr; }
   .wr-bar { padding-left: 14px; gap: 8px; } .wr-bar .w { gap: 8px; } .wr-bar .ar { font-size: 24px; } .wr-bar .pill { padding: 11px 14px; font-size: 14.5px; }
   .buddy { width: 84px; height: 104px; }
@@ -879,6 +883,7 @@ main { padding-block: 6px 48px; }
     <div class="wr-stage">
       <div class="wr-sky" aria-hidden="true"></div>
       <div class="wr-top"><span class="eyebrow">Мой верблюд</span><span class="wr-sum" id="wr-sum"></span></div>
+      <div class="wr-suit" id="wr-suit" role="group" aria-label="Наряд верблюда" hidden><button data-suit="0">Мой наряд</button><button data-suit="1">Санта</button></div>
       <button class="wr-camel" id="wr-camel" aria-label="Погладить верблюда"></button>
       <div class="wr-bar" id="wr-bar" aria-live="polite"></div>
     </div>
@@ -899,7 +904,7 @@ main { padding-block: 6px 48px; }
   </div>
 </div>
 
-<script src="camel.js"></script>
+<script src="camel.js?v=fc50f156"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -982,7 +987,7 @@ main { padding-block: 6px 48px; }
         giveGift();
       }
       synced = true;
-      if (WORDS.length) season();
+      season();
       save();
       if (WORDS.length) { renderProgress(); dress(); if (!$("#view-camel").hidden) renderCamel(); if (!$("#view-tree").hidden) { drawTree(false); renderWord(); } }   // the answer came after the first render
     } catch (e) { console.warn("load failed", e); }
@@ -1007,7 +1012,7 @@ main { padding-block: 6px 48px; }
     const earn = most(R.earn, P.earn);
     if (R.earn && R.earn.gift) earn.gift = R.earn.gift; else delete earn.gift;      // given once, counted from the joined progress
     const mine = (P.lookAt || 0) > (R.lookAt || 0);
-    return { earn, owned: Object.assign({}, P.owned, R.owned), paid: Object.assign({}, P.paid, R.paid), look: (mine ? P.look : R.look) || {}, lookAt: Math.max(P.lookAt || 0, R.lookAt || 0) };
+    return { earn, owned: Object.assign({}, P.owned, R.owned), paid: Object.assign({}, P.paid, R.paid), look: (mine ? P.look : R.look) || {}, santa: (mine ? P.santa : R.santa) || P.santa || R.santa, lookAt: Math.max(P.lookAt || 0, R.lookAt || 0) };
   }
   // Everyone starts with 50 points; those who studied before the camel appeared also get 10 for each word found in the game.
   function giveGift() {
@@ -1015,19 +1020,22 @@ main { padding-block: 6px 48px; }
     P.earn = Object.assign({}, P.earn, { gift: 50 + 10 * Math.min(Object.keys(P.learned || {}).length, P.solved || 0) });
     save();
   }
-  // New Year suit (CM.SEASON): put on once for everyone; after the holidays the things worn before come back.
-  //   P.season  the season that has already dressed this camel, P.before  the outfit before it
+  // New Year suit (CM.SEASON). The camel has two outfits: P.look, the learner's own, and the suit over it.
+  // The suit never touches P.look, so nothing has to be given back after the holidays.
+  //   P.santa  { id: season, on: 0 | 1 }   the switch above the camel; until it is touched the suit is on
+  const COVERED = Object.keys(CM.SEASON.look).concat("legs", "neck");           // places taken by the suit
+  const santaOn = () => CM.SEASON.on && !(P.santa && P.santa.id === CM.SEASON.id && !P.santa.on);
+  const worn = own => {
+    if (own || !santaOn()) return P.look || {};
+    const o = Object.assign({}, P.look); COVERED.forEach(k => { delete o[k]; }); return Object.assign(o, CM.SEASON.look);
+  };
+  function setSanta(on) { P.santa = { id: CM.SEASON.id, on: on ? 1 : 0 }; P.lookAt = Date.now(); }
+  // The first version of the suit was written into P.look, with the learner's outfit kept in P.before
   function season() {
-    const N = CM.SEASON, look = Object.assign({}, P.look), before = P.before || {};
-    if (N.on) {
-      if (P.season === N.id) return;
-      P.season = N.id; P.before = P.look || {}; Object.assign(look, N.look); delete look.neck;
-    } else {
-      const gone = Object.keys(N.look).filter(s => look[s] === N.look[s]); if (!gone.length) return;
-      gone.concat(look.neck ? [] : "neck").forEach(s => { if (before[s] && CM.BY_ID[before[s]]) look[s] = before[s]; else delete look[s]; });
-      delete P.before;
-    }
-    P.look = look; P.lookAt = Date.now(); save();
+    const N = CM.SEASON.look, look = Object.assign({}, P.look), before = P.before || {}, gone = Object.keys(N).filter(k => look[k] === N[k]);
+    if (!gone.length) return;
+    gone.concat(look.neck ? [] : "neck").forEach(k => { if (before[k]) look[k] = before[k]; else delete look[k]; });
+    delete P.before; delete P.season; P.look = look; P.lookAt = Date.now(); save();
   }
   function reward(n) {
     P.earn = P.earn || {}; P.earn[DEVICE] = (P.earn[DEVICE] || 0) + n;
@@ -1035,13 +1043,13 @@ main { padding-block: 6px 48px; }
   }
   const buddy = document.createElement("div"); buddy.className = "buddy"; buddy.setAttribute("aria-hidden", "true");
   function dress() {      // after any change of the outfit
-    CM.draw(buddy, P.look, { view: CM.BUDDY });
+    CM.draw(buddy, worn(), { view: CM.BUDDY });
     renderPurse();
   }
   function renderPurse(plus) {
     const b = balance();
     const purse = $("#purse"); if (!purse.querySelector(".face")) purse.innerHTML = `<span class="face"></span><span class="sum"></span>`;
-    CM.draw(purse.querySelector(".face"), P.look, { view: CM.BUST, still: true });
+    CM.draw(purse.querySelector(".face"), worn(), { view: CM.BUST, still: true });
     purse.querySelector(".sum").innerHTML = `<i class="coin"></i>${b}`;
     purse.querySelectorAll(".plus").forEach(n => n.remove());
     if (plus) purse.insertAdjacentHTML("beforeend", `<span class="plus" aria-hidden="true">+${plus}</span>`);
@@ -1049,8 +1057,11 @@ main { padding-block: 6px 48px; }
   }
   const W = { slot: "head", sel: null, tries: {} };       // sel: the thing in the bar; tries: { slot: id } things being tried on, not bought. They stay on in every tab.
   const has = id => { const x = CM.BY_ID[id]; return !!P.owned && (id in P.owned || !!(x && x.gift && x.gift in P.owned)) || !!x && x.price === 0; };
-  const wears = x => CM.outfit(P.look)[x.slot] === x.id;
+  const wears = x => CM.outfit(worn())[x.slot] === x.id;
+  const shown = () => Object.assign({}, worn(COVERED.some(k => W.tries[k])), W.tries);      // trying on something in place of the suit shows the learner's own outfit
   function wear(x, on) {
+    if (x.season) { setSanta(on); save(); dress(); return; }                  // things of the suit are put on and taken off together
+    if (on && santaOn() && COVERED.includes(x.slot)) setSanta(0);
     P.look = Object.assign({}, P.look); if (on) P.look[x.slot] = x.id; else if (x.slot === "legs") P.look.legs = "none"; else delete P.look[x.slot];
     P.lookAt = Date.now(); save(); dress();
   }
@@ -1065,9 +1076,11 @@ main { padding-block: 6px 48px; }
   function paintCamel() {
     const x = CM.BY_ID[W.sel], b = balance();
     if (W.tries.body === "none" && !W.tries.legs) delete W.tries.body;      // the robe comes back when the trousers are no longer tried on
-    const show = Object.assign({}, P.look, W.tries), top = CM.BY_ID[show.body], hidden = x && x.slot === "legs" && top && top.long;      // trousers are not seen under a long robe
+    const show = shown(), top = CM.BY_ID[show.body], hidden = x && x.slot === "legs" && top && top.long;      // trousers are not seen under a long robe
     const seen = CM.outfit(show), on = i => seen[i.slot] === i.id;
     CM.draw($("#wr-camel"), show);
+    $("#wr-suit").hidden = !CM.SEASON.on; $(".wr-stage").classList.toggle("has-suit", CM.SEASON.on);
+    $("#wr-suit").querySelectorAll("button").forEach(n => n.setAttribute("aria-pressed", String((n.dataset.suit === "1") === (show.body === CM.SEASON.look.body))));
     $("#wr-sum").innerHTML = `<i class="coin"></i>${b}`;
     $("#wr-count").textContent = `${CM.ITEMS.filter(i => has(i.id)).length} из ${CM.ITEMS.length} вещей`;
     $("#wr-tabs").innerHTML = CM.SLOTS.map(([id, name]) => `<button data-slot="${id}" aria-pressed="${id === W.slot}">${name}</button>`).join("");
@@ -1081,12 +1094,17 @@ main { padding-block: 6px 48px; }
         <span class="wr-two"><button class="pill" data-clear>Снять</button>${total <= b ? `<button class="pill black" data-buy-all>Купить</button>` : ""}</span>`;
       return;
     }
-    if (!x) { bar.innerHTML = `<p>${Object.keys(P.look || {}).length ? "Выберите вещь, чтобы примерить или снять её." : "Нажмите на любую вещь: примерить можно бесплатно."}</p>`; return; }
+    if (!x) { bar.innerHTML = `<p>${Object.keys(worn()).length ? "Выберите вещь, чтобы примерить или снять её." : "Нажмите на любую вещь: примерить можно бесплатно."}</p>`; return; }
     const lack = x.price - b;
     bar.innerHTML = `<div class="w"><button class="pop-btn ghost" data-say="${esc(x.ar)}" aria-label="Послушать">▶</button><div><span class="ar" lang="ar">${x.ar}</span><small>${esc(x.tr)}${!has(x.id) && lack > 0 ? `<br>Не хватает: ${lack}` : hidden && wears(x) ? "<br>Под длинной одеждой не видно" : ""}</small></div></div>
       ${has(x.id) ? `<button class="pill ${wears(x) ? "" : "black"}" data-wear>${wears(x) ? "Снять" : "Надеть"}</button>`
         : lack > 0 ? `<button class="pill black" data-earn>Заработать</button>` : `<button class="pill black" data-buy>Купить за ${x.price}</button>`}`;
   }
+  $("#wr-suit").addEventListener("click", e => {
+    const t = e.target.closest("[data-suit]"); if (!t) return;
+    const on = t.dataset.suit === "1"; if (on) COVERED.forEach(k => { delete W.tries[k]; });
+    W.sel = null; setSanta(on); save(); dress(); renderCamel(); CM.act($("#wr-camel"), "happy");
+  });
   $("#wr-tabs").addEventListener("click", e => { const t = e.target.closest("[data-slot]"); if (!t) return; W.slot = t.dataset.slot; W.sel = null; const at = $("#wr-tabs").scrollLeft; renderCamel(); $("#wr-tabs").scrollLeft = at; });
   $("#wr-grid").addEventListener("click", e => {
     const t = e.target.closest("[data-item]"); if (!t) return;
@@ -1095,7 +1113,7 @@ main { padding-block: 6px 48px; }
     else if (W.tries[x.slot] === x.id) { delete W.tries[x.slot]; W.sel = null; }       // the second tap takes it off
     else {
       W.tries[x.slot] = x.id; W.sel = x.id;
-      const top = CM.BY_ID[Object.assign({}, P.look, W.tries).body];
+      const top = CM.BY_ID[shown().body];
       if (x.slot === "legs" && top && top.long) W.tries.body = "none";                 // the long robe is put aside, or the trousers would not be seen
     }
     renderCamel();
@@ -1157,7 +1175,7 @@ main { padding-block: 6px 48px; }
     Object.keys(P.learned || {}).forEach(k => { if (!WBY[k] && LEGACY[k]) { P.learned[LEGACY[k]] = true; delete P.learned[k]; moved = true; } });
     if (moved) save();
     $("#loading").hidden = true;
-    giveGift(); if (!REMOTE || synced) season(); dress();
+    giveGift(); season(); dress();
     route();
     window.addEventListener("hashchange", route);
     if (/[?&]say-texts\b/.test(location.search)) dumpSayTexts();
