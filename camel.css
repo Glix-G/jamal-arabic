@@ -23,3 +23,10 @@
 
 .camel.still, .camel.still * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .camel, .camel * { animation: none !important; } }
+
+/* Turning in 3D (spin.js): the canvas lies over the flat camel and is wider, so nothing is cut while he turns */
+.camel-3d { position: absolute; left: -70px; top: -30px; width: calc(100% + 140px); height: calc(100% + 60px); pointer-events: none; visibility: hidden; }
+.turned .camel-3d { visibility: visible; }
+.turned .camel .cm-all { visibility: hidden; }
+.can-turn { touch-action: pan-y; cursor: grab; }
+.can-turn:active { cursor: grabbing; }

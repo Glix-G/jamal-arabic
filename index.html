@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="camel.css?v=a89cbde0">
+<link rel="stylesheet" href="camel.css?v=02235837">
 <style>
 /* Layout: sand-and-wine bento — a mihrab arch holding a tree of life (left), soft glass cards + black pills (right). Single deliberate light look. */
 :root {
@@ -594,6 +594,8 @@ main { padding-block: 6px 48px; }
 .wr-suit[hidden] { display: none; }
 .wr-suit button { border: 0; background: none; color: var(--cream); font: inherit; font-size: 15px; font-weight: 500; line-height: 1; padding: 11px 18px; border-radius: 999px; cursor: pointer; }
 .wr-suit button[aria-pressed="true"] { background: var(--cream); color: var(--wine); }
+.wr-turn { position: absolute; left: 18px; bottom: 136px; padding: 7px 11px; border-radius: 999px; background: rgba(59,14,26,0.45); color: var(--cream); font-size: 13px; line-height: 1; pointer-events: none; }
+.wr-turn[hidden] { display: none; }
 .wr-camel { position: relative; flex: 1; min-height: 0; border: 0; background: none; padding: 4px 0 6px; cursor: pointer; border-radius: 24px; -webkit-tap-highlight-color: transparent; }
 .wr-bar { position: relative; flex: none; box-sizing: border-box; height: 104px; margin: 0 14px 14px; padding: 8px 12px 8px 18px; border-radius: 22px; background: rgba(251,246,239,0.95); color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .wr-bar .w { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -884,7 +886,8 @@ main { padding-block: 6px 48px; }
       <div class="wr-sky" aria-hidden="true"></div>
       <div class="wr-top"><span class="eyebrow">Мой верблюд</span><span class="wr-sum" id="wr-sum"></span></div>
       <div class="wr-suit" id="wr-suit" role="group" aria-label="Наряд верблюда" hidden><button data-suit="0">Мой наряд</button><button data-suit="1">Санта</button></div>
-      <button class="wr-camel" id="wr-camel" aria-label="Погладить верблюда"></button>
+      <button class="wr-camel" id="wr-camel" aria-label="Верблюд: нажмите, чтобы погладить, проведите в сторону, чтобы повернуть"></button>
+      <span class="wr-turn" id="wr-turn" aria-hidden="true" hidden>↔ 360°</span>
       <div class="wr-bar" id="wr-bar" aria-live="polite"></div>
     </div>
     <div class="card glass wr-shop">
@@ -904,7 +907,8 @@ main { padding-block: 6px 48px; }
   </div>
 </div>
 
-<script src="camel.js?v=fc50f156"></script>
+<script src="camel.js?v=b260c3fb"></script>
+<script src="spin.js?v=490e6486"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -1055,6 +1059,7 @@ main { padding-block: 6px 48px; }
     if (plus) purse.insertAdjacentHTML("beforeend", `<span class="plus" aria-hidden="true">+${plus}</span>`);
     $("#purse").setAttribute("aria-label", `Мой верблюд, ${pts(b)}`);
   }
+  const spin = JAMAL_SPIN.attach($("#wr-camel"), () => CM.act($("#wr-camel"), "happy"));      // turning him round with a finger
   const W = { slot: "head", sel: null, tries: {} };       // sel: the thing in the bar; tries: { slot: id } things being tried on, not bought. They stay on in every tab.
   const has = id => { const x = CM.BY_ID[id]; return !!P.owned && (id in P.owned || !!(x && x.gift && x.gift in P.owned)) || !!x && x.price === 0; };
   const wears = x => CM.outfit(worn())[x.slot] === x.id;
@@ -1078,7 +1083,7 @@ main { padding-block: 6px 48px; }
     if (W.tries.body === "none" && !W.tries.legs) delete W.tries.body;      // the robe comes back when the trousers are no longer tried on
     const show = shown(), top = CM.BY_ID[show.body], hidden = x && x.slot === "legs" && top && top.long;      // trousers are not seen under a long robe
     const seen = CM.outfit(show), on = i => seen[i.slot] === i.id;
-    CM.draw($("#wr-camel"), show);
+    CM.draw($("#wr-camel"), show); $("#wr-turn").hidden = !spin.update(show);
     $("#wr-suit").hidden = !CM.SEASON.on; $(".wr-stage").classList.toggle("has-suit", CM.SEASON.on);
     $("#wr-suit").querySelectorAll("button").forEach(n => n.setAttribute("aria-pressed", String((n.dataset.suit === "1") === (show.body === CM.SEASON.look.body))));
     $("#wr-sum").innerHTML = `<i class="coin"></i>${b}`;
@@ -1137,7 +1142,6 @@ main { padding-block: 6px 48px; }
       delete W.tries[x.slot]; wear(x, true); renderCamel(); buzz("success"); speak(x.ar); CM.act($("#wr-camel"), "happy");
     }
   });
-  $("#wr-camel").onclick = () => CM.act($("#wr-camel"), "happy");
 
   // ---------- Which word comes next ----------
   // P.shown (game) and P.typed (keyboard exercise) keep { wordId: running number } between visits.

@@ -141,5 +141,5 @@
     clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove(kind), kind === "sad" ? 1400 : 1700);
   }
 
-  window.JAMAL_CAMEL = { SLOTS, ITEMS, BY_ID, SEASON, FULL, BUST, BUDDY, svg, draw, thumb, act, outfit };
+  window.JAMAL_CAMEL = { SLOTS, ITEMS, BY_ID, SEASON, FULL, BUST, BUDDY, svg, draw, thumb, act, outfit, layers };
 })();
