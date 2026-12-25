@@ -1,0 +1,135 @@
+// JAMAL camel: photographs of the 3D model (brand/camel-3d) laid one over another.
+//
+// How it works: the camel and every thing were photographed by the same camera, so all layers fit together.
+// Blender:  tools/camel3d/layers.py takes the photographs, tools/camel3d/pack_layers.py puts them into camel/ and
+// writes their places (x, y, width, height on a 760 × 1100 canvas) between PLACES and END below.
+// To add a thing: build it in tools/camel3d, take its photographs, add one entry to ITEMS.
+//   bald   the hair is hidden under it          long   trousers are not seen under it
+//   gift   comes free together with this thing  price 0   free for everyone
+(() => {
+  const PLACES = /*PLACES*/{"body":[215,426,317,600],"head-hair":[223,130,315,301],"head-bald":[223,141,315,290],"lids":[248,235,216,82],"babouche":[236,953,280,92],"beads":[309,454,124,159],"beanie":[245,39,285,227],"bisht":[180,397,389,618],"bisht_white":[180,432,389,583],"bomber":[205,391,338,402],"book":[430,751,136,181],"cap":[252,114,270,159],"cap_mono":[252,114,271,159],"cap_trucker":[252,114,270,159],"coffee":[449,660,202,214],"cord":[204,393,340,372],"crown":[248,84,279,167],"football":[430,785,129,202],"glasses":[235,219,265,111],"ghutra":[185,113,381,582],"ghutra_white":[185,113,381,579],"hoodie":[198,385,353,412],"jeans":[237,660,278,314],"jeans_dark":[231,653,285,359],"jeans_light":[261,678,255,332],"lantern":[439,778,103,240],"loafers":[231,920,289,135],"medal":[320,454,103,197],"misbaha":[442,782,90,236],"oud":[440,779,163,252],"pyjama":[206,393,336,411],"pyjama_pants":[233,665,283,325],"sandals":[237,927,277,122],"sash":[267,654,212,146],"scarf":[301,396,165,291],"sheepskin":[205,435,341,337],"shorts":[236,660,279,231],"shirt":[227,451,305,325],"sirwal":[252,621,264,366],"sneakers":[229,899,292,156],"suede_black":[229,916,292,139],"suede_blue":[229,916,292,139],"suit_pants":[232,654,283,337],"sunglasses":[233,209,268,119],"sweats":[260,676,256,333],"tank":[263,481,208,268],"tarbush":[258,55,267,200],"track_mono":[207,394,333,400],"track_pants":[260,678,255,303],"thawb":[199,432,348,582],"track_velour":[207,390,332,400],"turban":[240,91,291,174],"tuxedo":[209,395,331,390],"vest":[260,487,210,235],"watch":[205,719,74,36]}/*END*/;
+  const SLOTS = [["head", "Голова"], ["body", "Одежда"], ["legs", "Штаны"], ["feet", "Обувь"], ["face", "Очки"], ["neck", "Шея"], ["wrist", "Часы"], ["hand", "В руке"]];
+
+  // ---------- Catalogue ----------
+  // price: points. ar: Arabic word with vowels (it is read aloud), tr: how it sounds, ru: meaning.
+  const ITEMS = [
+    // Head
+    { id: "tarbush", slot: "head", price: 50, ar: "طَرْبُوش", tr: "тарбӯш", ru: "феска", bald: 1 },
+    { id: "cap", slot: "head", price: 90, ar: "قُبَّعَة", tr: "кубба‘а", ru: "кепка", bald: 1 },
+    { id: "beanie", slot: "head", price: 100, ar: "قُبَّعَة صُوفِيَّة", tr: "кубба‘а сӯфиййа", ru: "шерстяная шапка", bald: 1 },
+    { id: "turban", slot: "head", price: 120, ar: "عِمَامَة", tr: "‘има̄ма", ru: "чалма", bald: 1 },
+    { id: "cap_trucker", slot: "head", price: 130, ar: "قُبَّعَة رِيَاضِيَّة", tr: "кубба‘а рийа̄диййа", ru: "спортивная кепка", bald: 1 },
+    { id: "ghutra", slot: "head", price: 180, ar: "كُوفِيَّة", tr: "кӯфиййа", ru: "куфия, клетчатый платок", bald: 1 },
+    { id: "ghutra_white", slot: "head", price: 180, ar: "كُوفِيَّة بَيْضَاء", tr: "кӯфиййа байда̄’", ru: "белая куфия", bald: 1 },
+    { id: "cap_mono", slot: "head", price: 200, ar: "قُبَّعَة مُزَخْرَفَة", tr: "кубба‘а музахрафа", ru: "кепка с узором", bald: 1 },
+    { id: "crown", slot: "head", price: 600, ar: "تَاج", tr: "та̄дж", ru: "корона" },
+    // Clothes
+    { id: "tank", slot: "body", price: 50, ar: "قَمِيص دَاخِلِيّ", tr: "камӣс да̄хилӣ", ru: "майка" },
+    { id: "shirt", slot: "body", price: 80, ar: "قَمِيص", tr: "камӣс", ru: "рубашка, футболка" },
+    { id: "pyjama", slot: "body", price: 120, ar: "بِيجَامَا", tr: "бӣджа̄ма̄", ru: "пижама" },
+    { id: "thawb", slot: "body", price: 150, ar: "ثَوْب", tr: "сауб", ru: "длинная рубаха", long: 1 },
+    { id: "hoodie", slot: "body", price: 170, ar: "سُتْرَة بِقُبَّعَة", tr: "сутра би-кубба‘а", ru: "худи, кофта с капюшоном" },
+    { id: "track_velour", slot: "body", price: 220, ar: "سُتْرَة رِيَاضِيَّة", tr: "сутра рийа̄диййа", ru: "спортивная кофта" },
+    { id: "cord", slot: "body", price: 240, ar: "سُتْرَة بُنِّيَّة", tr: "сутра бунниййа", ru: "коричневая куртка" },
+    { id: "vest", slot: "body", price: 260, ar: "صَدْرِيَّة", tr: "садриййа", ru: "жилет" },
+    { id: "bomber", slot: "body", price: 280, ar: "سُتْرَة زَرْقَاء", tr: "сутра зарка̄’", ru: "синяя куртка" },
+    { id: "track_mono", slot: "body", price: 320, ar: "سُتْرَة مُزَخْرَفَة", tr: "сутра музахрафа", ru: "кофта с узором" },
+    { id: "sheepskin", slot: "body", price: 400, ar: "سُتْرَة جِلْدِيَّة", tr: "сутра джилдиййа", ru: "кожаная куртка, дублёнка" },
+    { id: "bisht", slot: "body", price: 450, ar: "بِشْت", tr: "бишт", ru: "парадный плащ", long: 1 },
+    { id: "bisht_white", slot: "body", price: 450, ar: "بِشْت أَبْيَض", tr: "бишт абйад", ru: "белая накидка", long: 1 },
+    { id: "tuxedo", slot: "body", price: 500, ar: "بَدْلَة رَسْمِيَّة", tr: "бадла расмиййа", ru: "парадный костюм" },
+    // Trousers
+    { id: "shorts", slot: "legs", price: 0, ar: "بَنْطَلُون قَصِير", tr: "банталӯн касӣр", ru: "шорты" },
+    { id: "pyjama_pants", slot: "legs", price: 80, ar: "بَنْطَلُون النَّوْم", tr: "банталӯн ан-наум", ru: "штаны для сна" },
+    { id: "sweats", slot: "legs", price: 110, ar: "بَنْطَلُون رِيَاضِيّ", tr: "банталӯн рийа̄дӣ", ru: "спортивные штаны" },
+    { id: "jeans", slot: "legs", price: 120, ar: "بَنْطَلُون جِينْز", tr: "банталӯн джӣнз", ru: "джинсы" },
+    { id: "sirwal", slot: "legs", price: 140, ar: "سِرْوَال", tr: "сирва̄л", ru: "шаровары", gift: "vest" },
+    { id: "jeans_light", slot: "legs", price: 160, ar: "بَنْطَلُون أَزْرَق", tr: "банталӯн азрак", ru: "синие штаны" },
+    { id: "jeans_dark", slot: "legs", price: 160, ar: "بَنْطَلُون أَسْوَد", tr: "банталӯн асвад", ru: "чёрные штаны" },
+    { id: "suit_pants", slot: "legs", price: 200, ar: "بَنْطَلُون رَسْمِيّ", tr: "банталӯн расмӣ", ru: "брюки к костюму" },
+    { id: "track_pants", slot: "legs", price: 220, ar: "بَنْطَلُون مُزَخْرَف", tr: "банталӯн музахраф", ru: "штаны с узором" },
+    // Shoes
+    { id: "sandals", slot: "feet", price: 40, ar: "صَنْدَل", tr: "сандал", ru: "сандалии" },
+    { id: "babouche", slot: "feet", price: 130, ar: "بُلْغَة", tr: "булга", ru: "остроносые туфли" },
+    { id: "suede_blue", slot: "feet", price: 170, ar: "حِذَاء أَزْرَق", tr: "хиза̄’ азрак", ru: "синие кеды" },
+    { id: "suede_black", slot: "feet", price: 170, ar: "حِذَاء أَسْوَد", tr: "хиза̄’ асвад", ru: "чёрные кеды" },
+    { id: "sneakers", slot: "feet", price: 200, ar: "حِذَاء رِيَاضِيّ", tr: "хиза̄’ рийа̄дӣ", ru: "кроссовки" },
+    { id: "loafers", slot: "feet", price: 260, ar: "حِذَاء رَسْمِيّ", tr: "хиза̄’ расмӣ", ru: "туфли к костюму" },
+    // Glasses
+    { id: "glasses", slot: "face", price: 70, ar: "نَظَّارَة", tr: "назза̄ра", ru: "очки" },
+    { id: "sunglasses", slot: "face", price: 140, ar: "نَظَّارَة شَمْسِيَّة", tr: "назза̄ра шамсиййа", ru: "солнечные очки" },
+    // Neck
+    { id: "beads", slot: "neck", price: 60, ar: "عِقْد", tr: "‘икд", ru: "бусы" },
+    { id: "scarf", slot: "neck", price: 110, ar: "وِشَاح", tr: "виша̄х", ru: "шарф" },
+    { id: "medal", slot: "neck", price: 220, ar: "مِيدَالِيَّة", tr: "мӣда̄лиййа", ru: "медаль" },
+    // Wrist
+    { id: "watch", slot: "wrist", price: 250, ar: "سَاعَة", tr: "са̄‘а", ru: "часы" },
+    // Hand
+    { id: "book", slot: "hand", price: 60, ar: "كِتَاب", tr: "кита̄б", ru: "книга" },
+    { id: "misbaha", slot: "hand", price: 90, ar: "مِسْبَحَة", tr: "мисбаха", ru: "чётки" },
+    { id: "football", slot: "hand", price: 100, ar: "كُرَة", tr: "кура", ru: "мяч" },
+    { id: "coffee", slot: "hand", price: 160, ar: "دَلَّة", tr: "далла", ru: "арабский кофейник" },
+    { id: "lantern", slot: "hand", price: 240, ar: "فَانُوس", tr: "фа̄нӯс", ru: "фонарь" },
+    { id: "oud", slot: "hand", price: 300, ar: "عُود", tr: "‘ӯд", ru: "уд, струнный инструмент" }
+  ];
+  const BY_ID = {}; ITEMS.forEach(x => { BY_ID[x.id] = x; });
+
+  // What is really on the camel. Under a T-shirt, a jacket and so on he never stands without trousers:
+  // until the learner chooses a pair, he gets the free ones. legs: "none" = taken off on purpose.
+  function outfit(look) {
+    const o = Object.assign({}, look), top = BY_ID[o.body];
+    if (top && !top.long && !o.legs) o.legs = top.id === "vest" ? "sirwal" : "shorts";
+    return o;
+  }
+
+  // ---------- The camel ----------
+  // view: [x, y, w, h] of the visible part. BUST is for small round places.
+  let uid = 0;
+  const FULL = [130, 30, 500, 1060], BUST = [205, 105, 340, 340], BUDDY = [185, 20, 380, 471];
+  const SVG = "http://www.w3.org/2000/svg", src = n => `camel/${n}.webp`;
+
+  // Layers from back to front: [group, picture]. The two head groups turn together.
+  function layers(worn) {
+    const o = outfit(worn), on = s => BY_ID[o[s]] ? o[s] : null, top = BY_ID[o.body], hat = BY_ID[o.head], L = [["a", "body"], ["head", "head-" + (hat && hat.bald ? "bald" : "hair")]];
+    if (!on("face")) L.push(["head", "lids"]); else L.push(["head", on("face")]);
+    if (on("feet")) L.push(["b", on("feet")]);
+    if (on("legs") && !(top && top.long)) { L.push(["b", on("legs")]); if (o.legs === "sirwal" && (!top || top.id === "vest")) L.push(["b", "sash"]); }
+    if (on("wrist")) L.push(["b", on("wrist")]);
+    if (top) L.push(["b", top.id]);
+    if (on("neck")) L.push(["b", on("neck")]);
+    if (hat) L.push(["hat", hat.id]);
+    if (on("hand")) L.push(["b2", on("hand")]);
+    return L;
+  }
+  const picture = n => { const p = PLACES[n] || [0, 0, 0, 0]; return `<image data-n="${n}" class="cm-${n === "lids" ? "lid" : "pic"}" href="${src(n)}" x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}"/>`; };
+  function svg(worn, opt) {
+    opt = opt || {};
+    const v = opt.view || FULL, L = layers(worn), id = "cmsh" + (++uid), g = k => L.filter(l => l[0] === k).map(l => picture(l[1])).join("");
+    return `<svg class="camel${opt.still ? " still" : ""}" viewBox="${v.join(" ")}" ${opt.label ? `role="img" aria-label="${opt.label}"` : 'aria-hidden="true"'}><defs><radialGradient id="${id}"><stop offset="0" stop-color="#1E0810" stop-opacity="0.55"/><stop offset="0.6" stop-color="#1E0810" stop-opacity="0.28"/><stop offset="1" stop-color="#1E0810" stop-opacity="0"/></radialGradient></defs><ellipse class="cm-shadow" cx="368" cy="1034" rx="205" ry="34" fill="url(#${id})"/><g class="cm-all"><g class="cm-body"><g data-g="a">${g("a")}</g><g class="cm-head" data-g="head">${g("head")}</g><g data-g="b">${g("b")}</g><g class="cm-head" data-g="hat">${g("hat")}</g><g data-g="b2">${g("b2")}</g></g></g></svg>`;
+  }
+  // Puts the camel into el, or changes only the things that differ: the rest stays on the screen without a flash
+  function draw(el, worn, opt) {
+    const s = el.querySelector(".camel"); if (!s) { el.innerHTML = svg(worn, opt); return; }
+    const L = layers(worn);
+    s.querySelectorAll("[data-g]").forEach(g => {
+      const want = L.filter(l => l[0] === g.dataset.g).map(l => l[1]);
+      [...g.children].forEach(n => { if (!want.includes(n.dataset.n)) n.remove(); });
+      want.forEach((n, i) => {
+        if (g.children[i] && g.children[i].dataset.n === n) return;
+        const t = document.createElementNS(SVG, "g"); t.innerHTML = picture(n); g.insertBefore(t.firstChild, g.children[i] || null);
+      });
+    });
+  }
+
+  // Picture of one thing without the camel, for the shop
+  const thumb = id => `<img src="${src(id + "-s")}" alt="" loading="lazy" decoding="async">`;
+
+  // Short reactions: "happy" (jumps with closed eyes), "sad" (head down)
+  function act(el, kind) {
+    const s = el && (el.matches(".camel") ? el : el.querySelector(".camel")); if (!s) return;
+    s.classList.remove("happy", "sad", "wave"); void s.getBoundingClientRect(); s.classList.add(kind);
+    clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove(kind), kind === "sad" ? 1400 : 1700);
+  }
+
+  window.JAMAL_CAMEL = { SLOTS, ITEMS, BY_ID, FULL, BUST, BUDDY, svg, draw, thumb, act, outfit };
+})();

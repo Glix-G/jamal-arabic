@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="camel.css">
 <style>
 /* Layout: sand-and-wine bento — a mihrab arch holding a tree of life (left), soft glass cards + black pills (right). Single deliberate light look. */
 :root {
@@ -569,6 +570,71 @@ main { padding-block: 6px 48px; }
   .nu-grid .abc-tile .ar { font-size: 38px; }
 }
 
+/* Points in the header */
+.purse { display: flex; align-items: center; gap: 8px; flex: none; padding: 4px 14px 4px 4px; border-radius: 999px; background: var(--glass); border: 1px solid rgba(255,255,255,0.6); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; position: relative; }
+.purse .face { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: linear-gradient(180deg, var(--wine-2), var(--wine-deep)); flex: none; }
+.coin { display: inline-block; width: 0.95em; height: 0.95em; border-radius: 50%; vertical-align: -0.1em; margin-right: 0.3em; background: radial-gradient(circle at 35% 30%, #FBE3AE, #E3AB4B 55%, #A8691C); box-shadow: inset 0 0 0 1.5px rgba(122,74,18,0.35); }
+.purse .plus { position: absolute; right: calc(100% + 8px); top: 9px; color: var(--sun-deep); font-size: 17px; pointer-events: none; animation: plus 1.5s ease-out both; }
+@keyframes plus { 0% { opacity: 0; transform: translateY(8px); } 20%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+/* My camel */
+.wr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+.wr-stage { position: relative; height: 680px; border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; color: var(--cream);
+  background: linear-gradient(180deg, #3F101A 0%, #7C2836 42%, #C2603A 74%, #E9A765 84%); box-shadow: 0 30px 60px -30px rgba(63,16,26,0.6); }
+.wr-sky { position: absolute; inset: 0; background:
+  radial-gradient(circle at 85% 31%, #FBE3AE 0 20px, rgba(251,227,174,0.22) 21px 44px, transparent 45px),
+  radial-gradient(1.5px 1.5px at 14% 14%, #fff, transparent), radial-gradient(1.5px 1.5px at 30% 24%, #fff, transparent), radial-gradient(2px 2px at 52% 9%, #FBE3AE, transparent), radial-gradient(1.5px 1.5px at 90% 33%, #fff, transparent), radial-gradient(1.5px 1.5px at 9% 36%, #fff, transparent); }
+.wr-sky::before, .wr-sky::after { content: ""; position: absolute; border-radius: 50%; }
+.wr-sky::before { left: -30%; bottom: -8%; width: 110%; height: 34%; background: #CF8648; }
+.wr-sky::after { right: -35%; bottom: -14%; width: 150%; height: 38%; background: linear-gradient(180deg, #EBC48F, #D49B5C); }
+.wr-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 0; }
+.wr-top .eyebrow { color: rgba(251,246,239,0.75); }
+.wr-sum { font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; }
+.wr-camel { position: relative; flex: 1; min-height: 0; border: 0; background: none; padding: 4px 0 6px; cursor: pointer; border-radius: 24px; -webkit-tap-highlight-color: transparent; }
+.wr-bar { position: relative; flex: none; box-sizing: border-box; height: 104px; margin: 0 14px 14px; padding: 8px 12px 8px 18px; border-radius: 22px; background: rgba(251,246,239,0.95); color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wr-bar .w { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.wr-bar .w > div, .wr-bar p { min-width: 0; }
+.wr-bar .ar { display: block; font-size: 28px; line-height: 1.45; color: var(--wine); }
+.wr-bar small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.3; }
+.wr-bar b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.wr-bar .pill { flex: none; padding: 12px 18px; }
+.wr-bar .pop-btn { flex: none; width: 44px; height: 44px; padding: 0; }
+.wr-bar p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.wr-shop { display: flex; flex-direction: column; gap: 18px; }
+.wr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.wr-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--cream); cursor: pointer; text-align: center; transition: border-color 0.2s, box-shadow 0.2s; }
+.wr-item:hover { border-color: rgba(107,30,43,0.4); }
+.wr-item[aria-pressed="true"] { border-color: var(--wine); box-shadow: inset 0 0 0 1px var(--wine); }
+.wr-item .pic { width: 100%; height: 104px; margin-bottom: 6px; }
+.wr-item .pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.wr-item .ar { font-size: 23px; line-height: 1.5; color: var(--wine); }
+.wr-item small { font-size: 13.5px; line-height: 1.25; color: var(--muted); min-height: 2.5em; }
+.wr-item .tag { margin-top: 6px; font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(31,23,21,0.06); font-variant-numeric: tabular-nums; }
+.wr-item .tag.far { color: var(--muted); font-weight: 500; }
+.wr-item .tag.on { background: var(--wine); color: var(--cream); }
+@media (min-width: 961px) { #wr-tabs button { padding-left: 11px; padding-right: 11px; flex: 1 0 auto; } }
+.wr-item .tag.try { background: var(--gold); color: var(--ink); }
+.wr-two { display: flex; gap: 6px; flex: none; }
+.wr-how { border-top: 1px solid var(--line); padding-top: 16px; font-size: 15px; }
+.wr-how ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.wr-how li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; color: var(--muted); }
+.wr-how li b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.buddy { position: relative; z-index: 1; width: 104px; height: 129px; margin: -14px auto -22px; pointer-events: none; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.buddy .camel { overflow: hidden; }
+@media (max-width: 1180px) { header.top .wrap { flex-wrap: wrap; } .purse { order: 1; } .nav { order: 2; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .nav a { white-space: nowrap; flex: none; } }
+@media (max-width: 960px) { .wr { grid-template-columns: minmax(0, 1fr); } .wr-stage { height: 540px; } }
+@media (max-width: 560px) {
+  .wr-stage { height: 486px; }
+  .wr-grid { grid-template-columns: 1fr 1fr; }
+  .wr-bar { padding-left: 14px; gap: 8px; } .wr-bar .w { gap: 8px; } .wr-bar .ar { font-size: 24px; } .wr-bar .pill { padding: 11px 14px; font-size: 14.5px; }
+  .buddy { width: 84px; height: 104px; }
+}
+@media (max-width: 370px) {
+  .wr-bar { margin: 0 8px 10px; height: 108px; padding: 6px 8px 6px 10px; gap: 6px; } .wr-bar .w { gap: 6px; } .wr-bar small { font-size: 12px; line-height: 1.2; }
+  .wr-bar .pop-btn { width: 34px; height: 34px; font-size: 12px; } .wr-bar .pill { padding: 10px 11px; font-size: 13px; } .wr-bar .ar { line-height: 1.35; }
+}
+@media (prefers-reduced-motion: reduce) { .purse .plus { animation: none; } }
+
 /* Roots sheet */
 .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(63,16,26,0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .sheet-in { width: min(860px, 100%); max-height: 100%; overflow: auto; background: var(--cream); border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 18px; }
@@ -710,7 +776,9 @@ main { padding-block: 6px 48px; }
       <a href="#verbs" id="tab-verbs">Глаголы</a>
       <a href="#tree" id="tab-tree">Созвездие</a>
       <a href="#find" id="tab-find">Найди слово</a>
+      <a href="#camel" id="tab-camel">Верблюд</a>
     </nav>
+    <a class="purse" href="#camel" id="purse"></a>
   </div>
 </header>
 
@@ -806,6 +874,22 @@ main { padding-block: 6px 48px; }
   <section class="det-view" id="view-find" hidden>
     <div class="case" id="case"></div>
   </section>
+
+  <section class="wr" id="view-camel" hidden>
+    <div class="wr-stage">
+      <div class="wr-sky" aria-hidden="true"></div>
+      <div class="wr-top"><span class="eyebrow">Мой верблюд</span><span class="wr-sum" id="wr-sum"></span></div>
+      <button class="wr-camel" id="wr-camel" aria-label="Погладить верблюда"></button>
+      <div class="wr-bar" id="wr-bar" aria-live="polite"></div>
+    </div>
+    <div class="card glass wr-shop">
+      <div class="root-head"><span class="eyebrow">Гардероб</span><span class="counter" id="wr-count"></span></div>
+      <div class="tabs-l" id="wr-tabs" role="group" aria-label="Что надеть"></div>
+      <div class="wr-grid" id="wr-grid"></div>
+      <div class="wr-how"><b>Как заработать баллы</b>
+        <ul><li><span>Новое слово с первой попытки</span><b>+10</b></li><li><span>Каждые 5 слов подряд без ошибок</span><b>+10</b></li><li><span>Новое слово на клавиатуре в «Алфавите»</span><b>+5</b></li><li><span>Повторили слово без ошибок</span><b>+3</b></li><li><span>Нашли слово не сразу</span><b>+1</b></li></ul></div>
+    </div>
+  </section>
 </main>
 
 <div class="sheet" id="sheet" hidden>
@@ -815,6 +899,7 @@ main { padding-block: 6px 48px; }
   </div>
 </div>
 
+<script src="camel.js"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -834,8 +919,12 @@ main { padding-block: 6px 48px; }
     clusters(word).forEach((c, i) => { if (k < L.length && norm(c[0]) === L[k]) { idx.push(i); k++; } });
     return idx.length === L.length ? idx : [];
   }
-  function marked(word, letters) {
-    const set = new Set(rootIdx(word, letters));
+  // The pattern (مَفْعَلَة) shows exactly where the root letters stand; without it a prefix equal to a root letter (مَمْلَكَة) would be marked.
+  function marked(word, letters, pattern) {
+    const cl = clusters(word), pt = pattern ? clusters(pattern) : [];
+    const byPattern = pt.length === cl.length ? rootIdx(pattern, ["ف", "ع", "ل"]) : [];
+    const fits = byPattern.length === letters.length && byPattern.every((i, k) => norm(cl[i][0]) === norm(letters[k]));
+    const set = new Set(fits ? byPattern : rootIdx(word, letters));
     return clusters(word).map((c, i) => set.has(i) ? `<span class="rl">${c}</span>` : c).join("");
   }
   const FAL = ["ف", "ع", "ل"];
@@ -889,15 +978,133 @@ main { padding-block: 6px 48px; }
           typed: mergeSeen(R.typed, P.typed),
           solved: Math.max(P.solved || 0, R.solved || 0),
           best: Math.max(P.best || 0, R.best || 0)
-        });
+        }, joinCamel(R));
+        giveGift();
       }
       synced = true;
       save();
-      if (WORDS.length) { renderProgress(); if (!$("#view-tree").hidden) { drawTree(false); renderWord(); } }   // the answer came after the first render
+      if (WORDS.length) { renderProgress(); dress(); if (!$("#view-camel").hidden) renderCamel(); if (!$("#view-tree").hidden) { drawTree(false); renderWord(); } }   // the answer came after the first render
     } catch (e) { console.warn("load failed", e); }
   }
   const atMost = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && syncTimer) { clearTimeout(syncTimer); pushRemote(); } });
+
+  // ---------- Points and the camel's wardrobe ----------
+  // Stored so that two devices can be joined without losing anything:
+  //   P.earn  { device: points earned there, gift: starting points }   the larger number of each wins
+  //   P.owned { itemId: price paid }                                   everything bought anywhere
+  //   P.paid  { wordId: 1, "t:"+wordId: 1 }                            words that already gave the full reward
+  //   P.look  { slot: itemId }, P.lookAt: time                         the latest outfit wins
+  // Balance = everything earned minus everything paid.
+  const CM = window.JAMAL_CAMEL;
+  const DEVICE = (() => { try { let d = localStorage.getItem("jamal-device"); if (!d) { d = "d" + Math.random().toString(36).slice(2, 8); localStorage.setItem("jamal-device", d); } return d; } catch (e) { return "d0"; } })();
+  const sum = o => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
+  const balance = () => Math.max(0, sum(P.earn) - sum(P.owned));
+  const pts = n => `${n} ${plural(n, "балл", "балла", "баллов")}`;
+  function joinCamel(R) {
+    const most = (a, b) => { const o = Object.assign({}, a || {}); Object.entries(b || {}).forEach(([k, v]) => { o[k] = Math.max(o[k] || 0, +v || 0); }); return o; };
+    const earn = most(R.earn, P.earn);
+    if (R.earn && R.earn.gift) earn.gift = R.earn.gift; else delete earn.gift;      // given once, counted from the joined progress
+    const mine = (P.lookAt || 0) > (R.lookAt || 0);
+    return { earn, owned: Object.assign({}, P.owned, R.owned), paid: Object.assign({}, P.paid, R.paid), look: (mine ? P.look : R.look) || {}, lookAt: Math.max(P.lookAt || 0, R.lookAt || 0) };
+  }
+  // Everyone starts with 50 points; those who studied before the camel appeared also get 10 for each word found in the game.
+  function giveGift() {
+    if (P.earn && P.earn.gift) return;
+    P.earn = Object.assign({}, P.earn, { gift: 50 + 10 * Math.min(Object.keys(P.learned || {}).length, P.solved || 0) });
+    save();
+  }
+  function reward(n) {
+    P.earn = P.earn || {}; P.earn[DEVICE] = (P.earn[DEVICE] || 0) + n;
+    save(); renderPurse(n);
+  }
+  const buddy = document.createElement("div"); buddy.className = "buddy"; buddy.setAttribute("aria-hidden", "true");
+  function dress() {      // after any change of the outfit
+    CM.draw(buddy, P.look, { view: CM.BUDDY });
+    renderPurse();
+  }
+  function renderPurse(plus) {
+    const b = balance();
+    const purse = $("#purse"); if (!purse.querySelector(".face")) purse.innerHTML = `<span class="face"></span><span class="sum"></span>`;
+    CM.draw(purse.querySelector(".face"), P.look, { view: CM.BUST, still: true });
+    purse.querySelector(".sum").innerHTML = `<i class="coin"></i>${b}`;
+    purse.querySelectorAll(".plus").forEach(n => n.remove());
+    if (plus) purse.insertAdjacentHTML("beforeend", `<span class="plus" aria-hidden="true">+${plus}</span>`);
+    $("#purse").setAttribute("aria-label", `Мой верблюд, ${pts(b)}`);
+  }
+  const W = { slot: "head", sel: null, tries: {} };       // sel: the thing in the bar; tries: { slot: id } things being tried on, not bought. They stay on in every tab.
+  const has = id => { const x = CM.BY_ID[id]; return !!P.owned && (id in P.owned || !!(x && x.gift && x.gift in P.owned)) || !!x && x.price === 0; };
+  const wears = x => CM.outfit(P.look)[x.slot] === x.id;
+  function wear(x, on) {
+    P.look = Object.assign({}, P.look); if (on) P.look[x.slot] = x.id; else if (x.slot === "legs") P.look.legs = "none"; else delete P.look[x.slot];
+    P.lookAt = Date.now(); save(); dress();
+  }
+  // The bar has a fixed height (a bar that grows would make the camel smaller): long words get a smaller size instead
+  function fitBar() {
+    const bar = $("#wr-bar"), box = bar.querySelector(".w > div"), ar = box && box.querySelector(".ar"); if (!ar || !bar.clientWidth) return;
+    ar.style.fontSize = ""; const room = bar.clientHeight - 14;
+    for (let f = parseFloat(getComputedStyle(ar).fontSize); f > 14 && (box.offsetHeight > room || ar.scrollWidth > ar.clientWidth + 1); f--) ar.style.fontSize = f - 1 + "px";
+  }
+  addEventListener("resize", fitBar);
+  function renderCamel() { paintCamel(); fitBar(); }
+  function paintCamel() {
+    const x = CM.BY_ID[W.sel], b = balance();
+    if (W.tries.body === "none" && !W.tries.legs) delete W.tries.body;      // the robe comes back when the trousers are no longer tried on
+    const show = Object.assign({}, P.look, W.tries), top = CM.BY_ID[show.body], hidden = x && x.slot === "legs" && top && top.long;      // trousers are not seen under a long robe
+    const seen = CM.outfit(show), on = i => seen[i.slot] === i.id;
+    CM.draw($("#wr-camel"), show);
+    $("#wr-sum").innerHTML = `<i class="coin"></i>${b}`;
+    $("#wr-count").textContent = `${CM.ITEMS.filter(i => has(i.id)).length} из ${CM.ITEMS.length} вещей`;
+    $("#wr-tabs").innerHTML = CM.SLOTS.map(([id, name]) => `<button data-slot="${id}" aria-pressed="${id === W.slot}">${name}</button>`).join("");
+    $("#wr-grid").innerHTML = CM.ITEMS.filter(i => i.slot === W.slot).map(i => `<button class="wr-item" data-item="${i.id}" aria-pressed="${i.id === W.sel}">
+        <span class="pic">${CM.thumb(i.id)}</span><span class="ar" lang="ar">${i.ar}</span><small>${esc(i.ru)}</small>
+        <span class="tag ${on(i) ? has(i.id) ? "on" : "try" : !has(i.id) && i.price > b ? "far" : ""}">${on(i) ? has(i.id) ? "Надето" : `Примерка · ${i.price}` : i.price === 0 ? "Бесплатно" : has(i.id) ? (i.id in (P.owned || {}) ? "Куплено" : "В подарок") : `<i class="coin"></i>${i.price}`}</span></button>`).join("");
+    const bar = $("#wr-bar");
+    const tried = Object.values(W.tries).map(id => CM.BY_ID[id]).filter(Boolean), total = sum(tried.map(i => i.price));
+    if (!x && tried.length) {
+      bar.innerHTML = `<p><b>Примерка: ${tried.length} ${plural(tried.length, "вещь", "вещи", "вещей")}</b>${pts(total)}${total > b ? `, не хватает ${total - b}` : ""}</p>
+        <span class="wr-two"><button class="pill" data-clear>Снять</button>${total <= b ? `<button class="pill black" data-buy-all>Купить</button>` : ""}</span>`;
+      return;
+    }
+    if (!x) { bar.innerHTML = `<p>${Object.keys(P.look || {}).length ? "Выберите вещь, чтобы примерить или снять её." : "Нажмите на любую вещь: примерить можно бесплатно."}</p>`; return; }
+    const lack = x.price - b;
+    bar.innerHTML = `<div class="w"><button class="pop-btn ghost" data-say="${esc(x.ar)}" aria-label="Послушать">▶</button><div><span class="ar" lang="ar">${x.ar}</span><small>${esc(x.tr)}${!has(x.id) && lack > 0 ? `<br>Не хватает: ${lack}` : hidden && wears(x) ? "<br>Под длинной одеждой не видно" : ""}</small></div></div>
+      ${has(x.id) ? `<button class="pill ${wears(x) ? "" : "black"}" data-wear>${wears(x) ? "Снять" : "Надеть"}</button>`
+        : lack > 0 ? `<button class="pill black" data-earn>Заработать</button>` : `<button class="pill black" data-buy>Купить за ${x.price}</button>`}`;
+  }
+  $("#wr-tabs").addEventListener("click", e => { const t = e.target.closest("[data-slot]"); if (!t) return; W.slot = t.dataset.slot; W.sel = null; const at = $("#wr-tabs").scrollLeft; renderCamel(); $("#wr-tabs").scrollLeft = at; });
+  $("#wr-grid").addEventListener("click", e => {
+    const t = e.target.closest("[data-item]"); if (!t) return;
+    const x = CM.BY_ID[t.dataset.item];
+    if (has(x.id)) { delete W.tries[x.slot]; if (!wears(x)) wear(x, true); W.sel = x.id; }
+    else if (W.tries[x.slot] === x.id) { delete W.tries[x.slot]; W.sel = null; }       // the second tap takes it off
+    else {
+      W.tries[x.slot] = x.id; W.sel = x.id;
+      const top = CM.BY_ID[Object.assign({}, P.look, W.tries).body];
+      if (x.slot === "legs" && top && top.long) W.tries.body = "none";                 // the long robe is put aside, or the trousers would not be seen
+    }
+    renderCamel();
+    const n = $(`#wr-grid [data-item="${x.id}"]`); if (n) n.focus({ preventScroll: true });
+    const st = $(".wr-stage"); if (st.getBoundingClientRect().top < -60) st.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });   // on a phone the camel is above the shop
+  });
+  $("#wr-bar").addEventListener("click", e => {
+    const t = e.target.closest("button"), x = CM.BY_ID[W.sel]; if (!t) return;
+    if ("clear" in t.dataset) { W.tries = {}; renderCamel(); return; }
+    if ("buyAll" in t.dataset) {
+      const all = Object.values(W.tries).map(id => CM.BY_ID[id]).filter(i => i && !has(i.id)); if (!all.length || balance() < sum(all.map(i => i.price))) return;
+      P.owned = Object.assign({}, P.owned); all.forEach(i => { P.owned[i.id] = i.price; });
+      all.forEach(i => wear(i, true)); W.tries = {}; renderCamel(); buzz("success"); CM.act($("#wr-camel"), "happy"); return;
+    }
+    if (!x) return;
+    if (t.dataset.say) { speak(t.dataset.say); return; }
+    if ("earn" in t.dataset) { location.hash = "#find"; return; }
+    if ("wear" in t.dataset) { const off = wears(x); delete W.tries[x.slot]; wear(x, !off); renderCamel(); return; }
+    if ("buy" in t.dataset && !has(x.id) && balance() >= x.price) {
+      P.owned = Object.assign({}, P.owned, { [x.id]: x.price });
+      delete W.tries[x.slot]; wear(x, true); renderCamel(); buzz("success"); speak(x.ar); CM.act($("#wr-camel"), "happy");
+    }
+  });
+  $("#wr-camel").onclick = () => CM.act($("#wr-camel"), "happy");
 
   // ---------- Which word comes next ----------
   // P.shown (game) and P.typed (keyboard exercise) keep { wordId: running number } between visits.
@@ -935,6 +1142,7 @@ main { padding-block: 6px 48px; }
     Object.keys(P.learned || {}).forEach(k => { if (!WBY[k] && LEGACY[k]) { P.learned[LEGACY[k]] = true; delete P.learned[k]; moved = true; } });
     if (moved) save();
     $("#loading").hidden = true;
+    giveGift(); dress();
     route();
     window.addEventListener("hashchange", route);
     if (/[?&]say-texts\b/.test(location.search)) dumpSayTexts();
@@ -945,8 +1153,8 @@ main { padding-block: 6px 48px; }
   // ---------- Routing ----------
   function route() {
     const h = location.hash;
-    const v = h === "#find" || h === "#detective" ? "find" : h === "#tree" ? "tree" : h === "#numbers" ? "numbers" : h === "#grammar" ? "grammar" : h === "#verbs" ? "verbs" : "abc";
-    const VIEWS = ["abc", "numbers", "grammar", "verbs", "tree", "find"];
+    const v = h === "#find" || h === "#detective" ? "find" : h === "#tree" ? "tree" : h === "#numbers" ? "numbers" : h === "#grammar" ? "grammar" : h === "#verbs" ? "verbs" : h === "#camel" ? "camel" : "abc";
+    const VIEWS = ["abc", "numbers", "grammar", "verbs", "tree", "find", "camel"];
     VIEWS.forEach(k => { $("#view-" + k).hidden = k !== v; });
     VIEWS.forEach(k => { const a = $("#tab-" + k); if (k === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const nav = $(".nav"), cur = $("#tab-" + v);
@@ -956,6 +1164,7 @@ main { padding-block: 6px 48px; }
     else if (v === "numbers") renderNumbers();
     else if (v === "grammar") renderGrammar(false);
     else if (v === "verbs") renderVerbs(false);
+    else if (v === "camel") { W.sel = null; renderCamel(); }
     else if (!G || G.fresh) newRound();
     window.scrollTo(0, 0);
   }
@@ -1049,7 +1258,7 @@ main { padding-block: 6px 48px; }
       const learned = !!P.learned[p.w.id];
       return `<button class="node ${learned ? "learned" : ""}" style="left:${f(p.x)}px;top:${f(p.y)}px;animation-delay:${anim ? 150 + i * 90 : 0}ms${anim ? "" : ";animation:none"}" data-word="${p.w.id}" aria-pressed="${S.word === p.w.id}" aria-label="${esc(p.w.tr)}">
         <span class="float" style="animation-delay:-${(i * 1.9).toFixed(1)}s"><span class="st">${starFor(learned)}</span>
-        <span class="ar" lang="ar">${marked(p.w.ar, r.letters)}</span><span class="t">${esc(p.w.tr)}</span><span class="c">${esc(CATS[p.w.cat].name)}</span></span></button>`;
+        <span class="ar" lang="ar">${marked(p.w.ar, r.letters, p.w.pattern)}</span><span class="t">${esc(p.w.tr)}</span><span class="c">${esc(CATS[p.w.cat].name)}</span></span></button>`;
     }).join("");
 
     el.innerHTML = `<svg aria-hidden="true">${svg}</svg>
@@ -1236,7 +1445,7 @@ main { padding-block: 6px 48px; }
     }
     const c = CATS[w.cat]; const learned = !!P.learned[w.id];
     card.innerHTML = `<span class="eyebrow">${esc(c.name)} · ${esc(c.hint)}</span>
-      <div class="big ar" lang="ar">${marked(w.ar, r.letters)}</div>
+      <div class="big ar" lang="ar">${marked(w.ar, r.letters, w.pattern)}</div>
       <div class="tr">${esc(w.tr)}</div>
       <h2>${esc(w.ru)}</h2>
       <div class="formula">
@@ -1304,6 +1513,8 @@ main { padding-block: 6px 48px; }
     Object.assign(GR, gr); Object.assign(VB, vb);
     group("Цифры и числа");
     sayTexts4Numbers(add);
+    group("Гардероб верблюда");
+    CM.ITEMS.forEach(x => add(x.ar, x.tr + " — " + x.ru));
     group("Прочее");
     scrape("body");
     const pre = document.createElement("pre"); pre.id = "say-texts"; pre.textContent = JSON.stringify([...out]);
@@ -1499,7 +1710,7 @@ main { padding-block: 6px 48px; }
       if (!T.n && !T.miss) markSeen("typed", T.w);
       if (t.dataset.k === toKey(chars[T.n])) {
         T.n++; T.miss = 0; T.note = ""; T.hint = false;
-        if (T.n === chars.length) { T.done++; buzz("success"); speak(T.w.ar); }
+        if (T.n === chars.length) { T.done++; buzz("success"); speak(T.w.ar); const k = "t:" + T.w.id; if (!(P.paid || {})[k]) { P.paid = Object.assign({}, P.paid, { [k]: 1 }); reward(5); } }
       } else {
         T.miss++; T.hint = T.hint || T.miss >= 2;
         T.note = T.hint ? "Нужная буква подсвечена" : "Не та буква, попробуйте ещё";
@@ -2148,17 +2359,19 @@ main { padding-block: 6px 48px; }
       const cls = G.done ? (isAns ? "ok" : "dim") : (bad ? "bad" : "");
       const reveal = bad || (G.done && !isAns) ? `<span class="ru">${esc(short(o.ru))}</span>` : "";
       return `<button class="choice ${cls}" data-pick="${o.id}" ${G.done || bad ? "disabled" : ""}>
-        <span class="ar" lang="ar">${marked(o.ar, r.letters)}</span><span class="tr">${esc(o.tr)}</span>${reveal}</button>`;
+        <span class="ar" lang="ar">${marked(o.ar, r.letters, o.pattern)}</span><span class="tr">${esc(o.tr)}</span>${reveal}</button>`;
     }).join("");
     const explain = G.done ? `<div class="explain">
-        <div class="ex-word"><span class="ar" lang="ar">${marked(w.ar, r.letters)}</span><div><b>${esc(w.ru)}</b><small>${esc(w.tr)}</small></div></div>
+        <div class="ex-word"><span class="ar" lang="ar">${marked(w.ar, r.letters, w.pattern)}</span><div><b>${esc(w.ru)}</b><small>${esc(w.tr)}</small></div></div>
         <p class="ex-hint">💡 ${esc(hintFor(w))}</p>
         <div class="actions"><button class="pillgo on-dark" data-next><span>Следующее слово</span><span>→</span></button><button class="pill ghost-dark" data-open>В созвездии</button></div>
       </div>` : "";
     $("#case").innerHTML = `<div class="glow" aria-hidden="true"></div>
       <div class="case-top"><span class="eyebrow">Корень <span class="cal" lang="ar">${rootStr(r)}</span> · ${esc(r.meaning)}</span><span class="eyebrow">${P.streak ? `Серия ${P.streak}` : ""}</span></div>
-      <div class="ask ${enter ? "enter" : ""}"><span class="eyebrow">${G.done ? (G.wrong.size ? `Нашли с ${G.wrong.size + 1}-й попытки` : "Верно с первой попытки!") : "Где здесь"}</span><h2>«${esc(short(w.ru))}»${G.done ? "" : "?"}</h2></div>
+      <div data-buddy></div>
+      <div class="ask ${enter ? "enter" : ""}"><span class="eyebrow">${G.done ? (G.wrong.size ? `Нашли с ${G.wrong.size + 1}-й попытки` : "Верно с первой попытки!") + ` · +${G.got}` : "Где здесь"}</span><h2>«${esc(short(w.ru))}»${G.done ? "" : "?"}</h2></div>
       <div class="choices ${enter ? "enter" : ""}">${choices}</div>${explain}`;
+    $("#case [data-buddy]").replaceWith(buddy);
   }
 
   $("#case").addEventListener("click", e => {
@@ -2173,13 +2386,18 @@ main { padding-block: 6px 48px; }
       if (G.wrong.size === 0) { P.learned[G.word.id] = true; P.streak = (P.streak || 0) + 1; }
       else P.streak = 0;
       P.best = Math.max(P.best || 0, P.streak);
-      save();
+      const known = (P.paid || {})[G.word.id];
+      G.got = G.wrong.size ? 1 : (known ? 3 : 10) + (P.streak % 5 === 0 ? 10 : 0);
+      if (!G.wrong.size) P.paid = Object.assign({}, P.paid, { [G.word.id]: 1 });
+      reward(G.got);
       renderRound(false);
+      CM.act(buddy, "happy");
       const ex = document.querySelector("#case .explain"); if (ex && matchMedia("(max-width: 560px)").matches) ex.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest" });
     } else {
       buzz("error");
       G.wrong.add(id);
       renderRound(false);
+      CM.act(buddy, "sad");
       const b = document.querySelector(`.choice[data-pick="${id}"]`); if (b) b.classList.add("shake");
     }
   });

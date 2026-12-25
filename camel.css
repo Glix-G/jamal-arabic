@@ -1,0 +1,25 @@
+/* Movement of the camel (its layers are put together in camel.js). Pivots: the neck and the ground, in units of the 760 × 1100 canvas. */
+.camel { display: block; width: 100%; height: 100%; overflow: visible; }
+.camel g, .camel ellipse { transform-box: view-box; }
+.cm-all, .cm-body { transform-origin: 368px 1046px; }
+.cm-shadow { transform-origin: 368px 1046px; }
+.cm-head { transform-origin: 358px 428px; animation: cm-head 7.2s ease-in-out infinite; }
+.cm-body { animation: cm-breathe 3.6s ease-in-out infinite; }
+.cm-lid { opacity: 0; animation: cm-blink 5.2s infinite; }
+@keyframes cm-blink { 0%, 93.9%, 97.1%, 100% { opacity: 0; } 94.4%, 96.6% { opacity: 1; } }
+@keyframes cm-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.006, 1.010); } }
+@keyframes cm-head { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.3deg); } }
+
+.camel.happy .cm-all { animation: cm-jump 0.8s cubic-bezier(.3,.7,.4,1) 2; }
+.camel.happy .cm-shadow { animation: cm-shadow 0.8s ease-in-out 2; }
+.camel.happy .cm-lid { animation: cm-smile 0.8s 2; }
+.camel.sad .cm-head { animation: cm-sad 1.4s ease-in-out; }
+.camel.sad .cm-lid { animation: cm-shut 1.4s; }
+@keyframes cm-jump { 0%, 100% { transform: none; } 14% { transform: scale(1.05, 0.93); } 48% { transform: translateY(-62px) scale(0.985, 1.025); } 82% { transform: scale(1.03, 0.96); } }
+@keyframes cm-shadow { 0%, 100% { transform: none; } 48% { transform: scale(0.72); } }
+@keyframes cm-smile { 0%, 18%, 86%, 100% { opacity: 0; } 24%, 80% { opacity: 1; } }
+@keyframes cm-shut { 0%, 18%, 86%, 100% { opacity: 0; } 26%, 78% { opacity: 1; } }
+@keyframes cm-sad { 0%, 100% { transform: none; } 25%, 70% { transform: translateY(5px) rotate(-4deg); } }
+
+.camel.still, .camel.still * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .camel, .camel * { animation: none !important; } }
