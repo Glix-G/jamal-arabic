@@ -1873,6 +1873,24 @@ window.JAMAL_CONFIG = {
   // 230 KB: read after the first screen is up, so that it does not hold the start
   setTimeout(() => { fetch("audio/index.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.keys) { AUDIO_KEYS = new Set(j.keys); HUMAN = new Set(j.human || []); } }).catch(() => {}); }, 900);
   const player = typeof Audio !== "undefined" ? new Audio() : null;
+  // Recordings fetched ahead (key → blob address), so that a word sounds at once on a slow connection
+  const READY = new Map();
+  function preload(list) {
+    if (!player || !AUDIO_KEYS || !window.URL || !URL.createObjectURL) return;
+    list.forEach(t => {
+      const k = sayKey(pausal(t)); if (READY.has(k) || !AUDIO_KEYS.has(k)) return;
+      READY.set(k, "");
+      fetch(audioUrl(k)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => READY.set(k, URL.createObjectURL(b))).catch(() => READY.delete(k));
+    });
+  }
+  const audioUrl = k => "audio/" + k + (HUMAN.has(k) ? ".m4a" : ".mp3");
+  let sayNo = 0;                  // number of the last request to speak: an older one must stay silent
+  function hush() {
+    sayNo++; queue = [];
+    try { if (player) player.pause(); if (canTTS) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  // Is a word still loading or being said? In a recording of one word the speech ends before 1.15 s, the rest is silence.
+  const saying = () => !!player && !player.paused && !player.ended && player.currentTime < 1.25 || canTTS && window.speechSynthesis.speaking;
   let queue = [];                 // recordings still to play after the current one (long numbers)
   if (player) player.addEventListener("ended", () => { if (queue.length) playRecorded(queue.shift(), true); });
   // several recordings in a row: «тысяча» + «и сто» + «и пять»
@@ -1888,11 +1906,14 @@ window.JAMAL_CONFIG = {
     slog("tap → mp3 " + k + " " + text);
     try { if (canTTS) window.speechSynthesis.cancel(); } catch (e) {}
     // play() is called synchronously inside the tap, so iOS and Telegram allow it
-    player.pause(); player.src = "audio/" + k + (HUMAN.has(k) ? ".m4a" : ".mp3");
+    const no = ++sayNo, ready = READY.get(k);
+    player.pause(); player.src = ready || audioUrl(k);
     const p = player.play();
     if (p && p.catch) p.catch(e => {
       slog("mp3 failed " + (e && e.name));
       if (e && e.name === "AbortError") return;           // the next tap interrupted this one
+      if (no !== sayNo) return;                             // the screen has moved on
+      if (ready && e && e.name !== "NotAllowedError") { READY.delete(k); playRecorded(text, true); return; }
       if (canTTS) speakTTS(text); else sayFail("mp3-" + (e && e.name));
     });
     return true;
@@ -1907,6 +1928,7 @@ window.JAMAL_CONFIG = {
     const ss = window.speechSynthesis;
     if (!canTTS || !ss) return sayFail("no-api");
     let started = false, failed = "";
+    const no = ++sayNo;
     const arm = u => {
       u.onstart = () => { started = true; slog("onstart"); };
       u.onend = () => slog("onend");
@@ -1922,11 +1944,11 @@ window.JAMAL_CONFIG = {
     } catch (e) { return sayFail("speak-throw"); }
     // One retry if WebKit swallowed the first attempt (it happens right after cancel or after the app was in background).
     setTimeout(() => {
-      if (started) return;
+      if (started || no !== sayNo) return;
       slog("retry");
       try { ss.cancel(); ss.resume(); const u2 = makeUtt(text); arm(u2); ss.speak(u2); } catch (e) { slog("retry threw " + e.message); }
     }, 700);
-    setTimeout(() => { slog(started ? "ok: started" : "FAILED " + (failed || "no-start")); if (!started) sayFail(failed || (arVoice ? "no-start" : "no-voice")); }, 2600);
+    setTimeout(() => { if (no !== sayNo) return; slog(started ? "ok: started" : "FAILED " + (failed || "no-start")); if (!started) sayFail(failed || (arVoice ? "no-start" : "no-voice")); }, 2600);
   }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && canTTS) { try { window.speechSynthesis.cancel(); } catch (e) {} } });
   let toastTimer = null;
@@ -2987,8 +3009,9 @@ window.JAMAL_CONFIG = {
     VO.run = { topic: id ? TBY[id] : null, q: shuffle(list).map(w => ({ w, k: kind(w) })), size: list.length, first: 0, right: 0 }; step();
   }
   function step() {
-    clearTimeout(VO.timer);
+    clearTimeout(VO.timer); hush();                                  // the previous word must not sound over the next one
     const R = VO.run; if (!R) return;
+    preload([...(R.q || R.sift.slice(0, 8)).map(x => (x.w || x).ar), ...(R.take || []).map(w => w.ar)]);
     if (R.learn && !R.q) {
       if (R.take.length < PORTION && R.sift.length) { R.cur = { w: R.sift.shift(), k: "sift" }; show(); return; }
       R.q = [...shuffle(R.take).map(w => ({ w, k: "ar" })), ...shuffle(R.take).map(w => ({ w, k: "ru" }))];
@@ -3026,7 +3049,11 @@ window.JAMAL_CONFIG = {
       if (clean) { R.first++; earn(3); } else save();
     }
     buzz("success"); sayIt(w.ar); renderWords();
-    if (clean) VO.timer = setTimeout(step, 1300);
+    if (clean) goOn(Date.now());
+  }
+  // The next word comes when this one has been said; if the sound has not started in 2.5 s, without it
+  function goOn(from) {
+    VO.timer = setTimeout(() => { if (Date.now() - from < (player && player.currentTime > 0 ? 4500 : 2500) && saying()) goOn(from); else step(); }, Date.now() - from < 1200 ? 1300 : 80);
   }
   // Share of the session that is done. It never goes back: a mistake only means that the word is asked again.
   const runPart = R => R.learn ? (R.take.length + R.right) / (3 * (R.q ? R.take.length : Math.min(PORTION, R.take.length + R.sift.length + 1)) || 1) : R.right / R.size;
@@ -3068,7 +3095,7 @@ window.JAMAL_CONFIG = {
     if ("learn" in d) { startLearn(d.learn); return; }
     if ("review" in d) { startReview(d.review); return; }
     if ("next" in d) { step(); return; }
-    if ("stop" in d) { clearTimeout(VO.timer); if (!R.learn && !R.topic) VO.topic = null; if (R.end) VO.topic = null; VO.run = null; renderWords(); window.scrollTo(0, 0); return; }
+    if ("stop" in d) { clearTimeout(VO.timer); hush(); if (!R.learn && !R.topic) VO.topic = null; if (R.end) VO.topic = null; VO.run = null; renderWords(); window.scrollTo(0, 0); return; }
     if (d.topic || "home" in d) { VO.topic = TBY[d.topic] || null; renderWords(); window.scrollTo(0, 0); return; }
     if (d.goal) { P.vgoal = +d.goal; save(); renderWords(); return; }
     if (!c || c.over) return;
