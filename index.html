@@ -96,7 +96,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .brand .cal { font-family: var(--f-logo); font-weight: 400; font-size: 38px; line-height: 1; color: var(--wine); }
 .brand span:last-child { font-family: var(--f-disp); font-size: 22px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wine); }
 .nav { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.6); }
-.nav a { white-space: nowrap; text-decoration: none; padding: 9px 16px; border-radius: 999px; color: var(--muted); font-weight: 500; font-size: 15px; }
+.nav a { white-space: nowrap; text-decoration: none; padding: 10px 28px; border-radius: 999px; color: var(--muted); font-weight: 500; font-size: 15px; }
 .nav a[aria-current="page"] { background: var(--black); color: var(--cream); }
 
 main { padding-block: 6px 48px; }
@@ -286,13 +286,8 @@ main { padding-block: 6px 48px; }
 }
 @media (max-width: 900px) {
   header.top .wrap { flex-wrap: wrap; }
-  .nav { width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { flex: 1 0 auto; text-align: center; padding: 9px 14px; white-space: nowrap; }
 }
 @media (max-width: 560px) {
-  .nav { padding: 4px; }
-  .nav a { padding: 9px 16px; font-size: 14.5px; }   /* same as .tabs-l; the row scrolls */
   .abc-grid-card .counter { display: none; }
   .abc-grid { gap: 5px; }
   .abc-tile { border-radius: 12px; }
@@ -627,9 +622,6 @@ main { padding-block: 6px 48px; }
 .vo .vo-go { min-height: 54px; padding: 14px 30px; font-size: 16.5px; font-weight: 600; }
 .vo-week { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 12px; }
 /* wine: a new word; night blue: a word that is asked again */
-.vo-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(31,23,21,0.07); width: min(100%, 440px); margin: 0 auto; }
-.vo-tabs button { min-height: 46px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-weight: 600; font-size: 16px; cursor: pointer; }
-.vo-tabs button[aria-pressed="true"] { background: var(--cream); color: var(--ink); box-shadow: 0 6px 16px -8px rgba(63,16,26,0.4); }
 .pill.rep, .pill.rep:hover { background: #C4D8EC; border-color: #C4D8EC; color: #16304C; }
 .vo-run.again { background: linear-gradient(170deg, #3A608A 0%, #234264 42%, #12253B 100%); box-shadow: 0 30px 60px -30px rgba(18,37,59,0.7); }
 .vo-run.again .vo-q { background: radial-gradient(closest-side circle, rgba(126,176,226,0.34), transparent); }
@@ -741,6 +733,25 @@ body.focus main { padding-block: 14px; }
 @media (max-height: 640px) { .vo-q { min-height: 150px; } .vo-q .ar { font-size: 54px; } }
 @media (prefers-reduced-motion: reduce) { .vo-bar i, .ring > svg circle + circle { transition: none; } }
 
+/* Menu: three sections; inside a section a switch between its pages. On a phone the menu is at the bottom, under the thumb. */
+.nav svg { display: none; }
+.sub { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(31,23,21,0.07); width: min(100%, 480px); margin: 0 auto 16px; }
+.sub a { flex: 1 1 auto; display: grid; place-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15.5px; white-space: nowrap; }
+.sub a[aria-current="page"] { background: var(--cream); color: var(--ink); box-shadow: 0 6px 16px -8px rgba(63,16,26,0.4); }
+.purse[aria-current="page"] { box-shadow: 0 0 0 2px var(--wine); }
+body.focus .sub { display: none; }
+@media (max-width: 700px) {
+  .nav { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; gap: 0; border-radius: 0; border: 0; border-top: 1px solid var(--line); background: var(--cream); padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .nav a, .nav a[aria-current="page"] { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; font-size: 13px; line-height: 1.2; font-weight: 600; background: none; border-radius: 14px; }
+  .nav a[aria-current="page"] { color: var(--wine); }
+  .nav svg { display: block; width: 26px; height: 26px; }
+  .nav a[aria-current="page"] svg { fill: rgba(107,30,43,0.14); }
+  main { padding-bottom: 104px; }
+  body.focus main { padding-bottom: 14px; }
+  .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  body:has(input:focus) .nav { display: none; }      /* the phone's keyboard needs the room */
+}
+
 /* My camel */
 .wr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
 .wr-stage { position: relative; height: 680px; border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; color: var(--cream);
@@ -791,7 +802,6 @@ body.focus main { padding-block: 14px; }
 .wr-how li b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .buddy { position: relative; z-index: 1; width: 104px; height: 129px; margin: -14px auto -22px; pointer-events: none; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
 .buddy .camel { overflow: hidden; }
-@media (max-width: 1180px) { header.top .wrap { flex-wrap: wrap; } .purse { order: 1; } .nav { order: 2; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .nav a { white-space: nowrap; flex: none; } }
 /* Phones: blurred glass and glows are redrawn on every scroll and finger move and make the page stutter */
 @media (pointer: coarse), (max-width: 960px) {
   :root { --glass: rgba(251,246,239,0.86); }
@@ -946,21 +956,17 @@ body.focus main { padding-block: 14px; }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#abc" aria-label="JAMAL Arabic"><img class="logo" src="data:image/webp;base64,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" alt="" width="48" height="48"><span class="brand-name">JAMAL<small>Arabic</small></span></a>
-    <nav class="nav" aria-label="Режимы">
-      <a href="#abc" id="tab-abc">Алфавит</a>
-      <a href="#numbers" id="tab-numbers">Цифры</a>
-      <a href="#words" id="tab-words">Слова</a>
-      <a href="#grammar" id="tab-grammar">Правила</a>
-      <a href="#verbs" id="tab-verbs">Глаголы</a>
-      <a href="#tree" id="tab-tree">Созвездие</a>
-      <a href="#find" id="tab-find">Найди слово</a>
-      <a href="#camel" id="tab-camel">Верблюд</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#abc" id="sec-abc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5v2.2c0 2.4 1.9 3.6 4.4 3.6h8.2c2.5 0 4.4-1.2 4.4-3.6V9.5"/><circle cx="12" cy="19.4" r="0.9" fill="currentColor"/></svg>Алфавит</a>
+      <a href="#words" id="sec-words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3.5" width="12.5" height="14" rx="2.6"/><path d="M4 8v9.4A3.1 3.1 0 0 0 7.1 20.5H15"/></svg>Слова</a>
+      <a href="#grammar" id="sec-grammar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.4C10.2 5 7.6 4.5 4 4.6v13.2c3.6-.1 6.2.4 8 1.8 1.8-1.4 4.4-1.9 8-1.8V4.6c-3.6-.1-6.2.4-8 1.8zM12 6.4v13.2"/></svg>Грамматика</a>
     </nav>
     <a class="purse" href="#camel" id="purse"></a>
   </div>
 </header>
 
 <main class="wrap">
+  <nav class="sub" id="sub" aria-label="Страницы раздела" hidden></nav>
   <div class="loading" id="loading">Загружаю корни…</div>
 
   <section class="abc" id="view-abc" hidden>
@@ -1069,7 +1075,7 @@ body.focus main { padding-block: 14px; }
       <div class="tabs-l" id="wr-tabs" role="group" aria-label="Что надеть"></div>
       <div class="wr-grid" id="wr-grid"></div>
       <div class="wr-how"><b>Как заработать баллы</b>
-        <ul><li><span>Новое слово с первой попытки</span><b>+10</b></li><li><span>Каждые 5 слов подряд без ошибок</span><b>+10</b></li><li><span>Выучили новое слово в «Словах»</span><b>+5</b></li><li><span>Выполнили цель дня в «Словах»</span><b>+5…20</b></li><li><span>Новое слово на клавиатуре в «Алфавите»</span><b>+5</b></li><li><span>Повторили слово без ошибок</span><b>+3</b></li><li><span>Нашли слово не сразу</span><b>+1</b></li></ul></div>
+        <ul><li><span>Новое слово в игре «Найди слово»</span><b>+10</b></li><li><span>Каждые 5 слов подряд в игре без ошибок</span><b>+10</b></li><li><span>Выучили новое слово в «Словах»</span><b>+5</b></li><li><span>Выполнили цель дня в «Словах»</span><b>+5…20</b></li><li><span>Новое слово на клавиатуре в «Алфавите»</span><b>+5</b></li><li><span>Повторили слово без ошибок</span><b>+3</b></li><li><span>Нашли слово не сразу</span><b>+1</b></li></ul></div>
     </div>
   </section>
 </main>
@@ -1580,7 +1586,7 @@ window.JAMAL_CONFIG = {
     }
     if (!x) return;
     if (t.dataset.say) { speak(t.dataset.say); return; }
-    if ("earn" in t.dataset) { location.hash = "#find"; return; }
+    if ("earn" in t.dataset) { location.hash = "#words"; return; }
     if ("wear" in t.dataset) { const off = wears(x); delete W.tries[x.slot]; wear(x, !off); renderCamel(); return; }
     if ("buy" in t.dataset && !has(x.id) && balance() >= x.price) {
       P.owned = Object.assign({}, P.owned, { [x.id]: x.price });
@@ -1634,15 +1640,27 @@ window.JAMAL_CONFIG = {
   }).catch(() => { $("#loading").textContent = "Не удалось загрузить корни. Обновите страницу."; });
 
   // ---------- Routing ----------
+  const SECTIONS = [
+    { id: "abc", pages: [["abc", "Буквы"], ["numbers", "Цифры"]] },
+    { id: "words", pages: [["words", "Учить"], ["topics", "Категории"], ["tree", "Созвездия"]] },
+    { id: "grammar", pages: [["grammar", "Правила"], ["verbs", "Глаголы"]] }
+  ];
+  const placeOf = h => { const k = h === "#detective" ? "find" : h.slice(1); return k === "find" || k === "camel" || SECTIONS.some(x => x.pages.some(p => p[0] === k)) ? k : ""; };
+  const last = () => { try { return placeOf("#" + localStorage.getItem("jamal-place")); } catch (e) { return ""; } };
+  // a tap on the page that is already open goes to its beginning (from a category back to the list)
+  document.addEventListener("click", e => { const a = e.target.closest(".nav a, .sub a"); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); route(); } });
   function route() {
-    const h = location.hash;
-    const v = h === "#find" || h === "#detective" ? "find" : h === "#tree" ? "tree" : h === "#numbers" ? "numbers" : h === "#words" ? "words" : h === "#grammar" ? "grammar" : h === "#verbs" ? "verbs" : h === "#camel" ? "camel" : "abc";
-    const VIEWS = ["abc", "numbers", "words", "grammar", "verbs", "tree", "find", "camel"];
-    VIEWS.forEach(k => { $("#view-" + k).hidden = k !== v; });
+    const at = placeOf(location.hash) || last() || "abc";                  // Telegram opens the app with its own data after #
+    const v = at === "topics" ? "words" : at, sec = SECTIONS.find(x => x.pages.some(p => p[0] === (at === "find" ? "tree" : at)));
+    if (sec && at !== "find") { sec.at = at; try { localStorage.setItem("jamal-place", at); } catch (e) {} }
+    ["abc", "numbers", "words", "grammar", "verbs", "tree", "find", "camel"].forEach(k => { $("#view-" + k).hidden = k !== v; });
     document.body.classList.remove("focus");
-    VIEWS.forEach(k => { const a = $("#tab-" + k); if (k === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    const nav = $(".nav"), cur = $("#tab-" + v);
-    if (nav.scrollWidth > nav.clientWidth) { const nr = nav.getBoundingClientRect(), cr = cur.getBoundingClientRect(); nav.scrollLeft += cr.left - nr.left - (nr.width - cr.width) / 2; }
+    const mark = (a, on) => { if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); };
+    SECTIONS.forEach(x => { const a = $("#sec-" + x.id); a.href = "#" + (x === sec ? x.pages[0][0] : x.at || x.pages[0][0]); mark(a, x === sec); });   // back to a section: the page left there
+    mark($("#purse"), v === "camel");
+    $("#sub").hidden = !sec;
+    $("#sub").innerHTML = sec ? sec.pages.map(([k, n]) => `<a href="#${k}"${k === (at === "find" ? "tree" : at) ? ` aria-current="page"` : ""}>${n}</a>`).join("") : "";
+    if (v === "words") { VO.tab = at === "topics" ? "topics" : "learn"; if (!VO.run) VO.topic = null; }
     if (v === "tree") showRoot(true);
     else if (v === "abc") renderAlphabet();
     else if (v === "numbers") renderNumbers();
@@ -2926,8 +2944,7 @@ window.JAMAL_CONFIG = {
       if (R.learn) { c.setAttribute("stroke-dashoffset", 100 - Math.min(1, R.before / goal()) * 100); void c.getBoundingClientRect(); c.setAttribute("stroke-dashoffset", to); }
     }
   }
-  const tabsHtml = () => `<div class="vo-tabs" role="group" aria-label="Слова">${[["learn", "Учить слова"], ["topics", "Категории"]].map(([k, n]) => `<button data-tab="${k}" aria-pressed="${VO.tab === k}">${n}</button>`).join("")}</div>`;
-  const homeHtml = () => tabsHtml() + (VO.tab === "topics" ? topicsHtml() : learnHtml());
+  const homeHtml = () => VO.tab === "topics" ? topicsHtml() : learnHtml();
   function learnHtml() {
     const all = allVoc(), due = all.filter(isDue).length, known = all.filter(voc).length, d = today(), now = newToday(), days = dayStreak(), left = all.length - known, log = P.vlog || {};
     const monday = d - (d + 3) % 7;                                                    // day 0 (1 January 1970) was a Thursday
@@ -3053,7 +3070,6 @@ window.JAMAL_CONFIG = {
     if ("next" in d) { step(); return; }
     if ("stop" in d) { clearTimeout(VO.timer); if (!R.learn && !R.topic) VO.topic = null; if (R.end) VO.topic = null; VO.run = null; renderWords(); window.scrollTo(0, 0); return; }
     if (d.topic || "home" in d) { VO.topic = TBY[d.topic] || null; renderWords(); window.scrollTo(0, 0); return; }
-    if (d.tab) { VO.tab = d.tab; renderWords(); return; }
     if (d.goal) { P.vgoal = +d.goal; save(); renderWords(); return; }
     if (!c || c.over) return;
     if (d.know) { c.open = d.know === "1" ? "yes" : "no"; renderWords(); }
