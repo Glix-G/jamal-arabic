@@ -5,14 +5,19 @@
 // writes their places (x, y, width, height on a 760 × 1100 canvas) between PLACES and END below.
 // To add a thing: build it in tools/camel3d, take its photographs, add one entry to ITEMS.
 //   bald   the hair is hidden under it          long   trousers are not seen under it
+//   season only between the dates of SEASON
 //   gift   comes free together with this thing  price 0   free for everyone
 (() => {
-  const PLACES = /*PLACES*/{"body":[215,426,317,600],"head-hair":[223,130,315,301],"head-bald":[223,141,315,290],"lids":[248,235,216,82],"babouche":[236,953,280,92],"beads":[309,454,124,159],"beanie":[245,39,285,227],"bisht":[180,397,389,618],"bisht_white":[180,432,389,583],"bomber":[205,391,338,402],"book":[430,751,136,181],"cap":[252,114,270,159],"cap_mono":[252,114,271,159],"cap_trucker":[252,114,270,159],"coffee":[449,660,202,214],"cord":[204,393,340,372],"crown":[248,84,279,167],"football":[430,785,129,202],"glasses":[235,219,265,111],"ghutra_white":[185,113,381,579],"ghutra":[185,113,381,582],"hoodie":[198,385,353,412],"jeans":[237,659,278,315],"jeans_dark":[231,653,285,359],"jeans_light":[261,678,255,332],"lantern":[439,778,103,240],"loafers":[231,920,289,135],"medal":[320,454,103,197],"misbaha":[442,782,90,236],"oud":[440,779,163,252],"pyjama":[206,393,336,411],"pyjama_pants":[232,661,284,329],"sandals":[237,927,277,122],"sash":[267,654,212,146],"scarf":[301,396,165,291],"sheepskin":[205,435,341,337],"shorts":[236,660,279,231],"shirt":[227,451,305,325],"sirwal":[252,621,264,366],"sneakers":[229,899,292,156],"suede_black":[229,916,292,139],"suede_blue":[229,916,292,139],"suit_pants":[231,653,284,338],"sunglasses":[233,209,268,119],"sweats":[259,674,257,335],"tank":[263,481,208,268],"tarbush":[258,55,267,200],"track_mono":[207,394,333,400],"track_pants":[260,674,255,307],"thawb":[199,432,348,582],"track_velour":[207,390,332,400],"turban":[240,91,291,174],"tuxedo":[209,395,331,390],"vest":[260,487,210,235],"watch":[205,719,74,36]}/*END*/;
+  const PLACES = /*PLACES*/{"body":[215,426,317,600],"head-hair":[223,130,315,301],"head-bald":[223,141,315,290],"lids":[248,235,216,82],"babouche":[236,953,280,92],"beads":[309,454,124,159],"beanie":[245,39,285,227],"bisht":[180,397,389,618],"bisht_white":[180,432,389,583],"bomber":[205,391,338,402],"book":[430,751,136,181],"cap":[252,114,270,159],"cap_mono":[252,114,271,159],"cap_trucker":[252,114,270,159],"coffee":[449,660,202,214],"cord":[204,393,340,372],"crown":[248,84,279,167],"football":[430,785,129,202],"glasses":[235,219,265,111],"ghutra":[185,113,381,582],"ghutra_white":[185,113,381,579],"hoodie":[198,385,353,412],"jeans":[237,659,278,315],"jeans_dark":[231,653,285,359],"jeans_light":[261,678,255,332],"lantern":[439,778,103,240],"loafers":[231,920,289,135],"medal":[320,454,103,197],"misbaha":[442,782,90,236],"ny_boots":[231,889,288,166],"ny_hat":[237,17,295,247],"ny_coat":[182,437,383,550],"oud":[440,779,163,252],"pyjama":[206,393,336,411],"pyjama_pants":[232,661,284,329],"sash":[267,654,212,146],"sandals":[237,927,277,122],"scarf":[301,396,165,291],"sheepskin":[205,435,341,337],"shirt":[227,451,305,325],"shorts":[236,660,279,231],"sirwal":[252,621,264,366],"sneakers":[229,899,292,156],"suede_black":[229,916,292,139],"suede_blue":[229,916,292,139],"suit_pants":[231,653,284,338],"sunglasses":[233,209,268,119],"tank":[263,481,208,268],"sweats":[259,674,257,335],"tarbush":[258,55,267,200],"track_mono":[207,394,333,400],"track_pants":[260,674,255,307],"thawb":[199,432,348,582],"track_velour":[207,390,332,400],"turban":[240,91,291,174],"tuxedo":[209,395,331,390],"vest":[260,487,210,235],"watch":[205,719,74,36]}/*END*/;
   const SLOTS = [["head", "Голова"], ["body", "Одежда"], ["legs", "Штаны"], ["feet", "Обувь"], ["face", "Очки"], ["neck", "Шея"], ["wrist", "Часы"], ["hand", "В руке"]];
 
   // ---------- Catalogue ----------
   // price: points. ar: Arabic word with vowels (it is read aloud), tr: how it sounds, ru: meaning.
   const ITEMS = [
+    // New Year suit: free for everyone, only in the season (see SEASON)
+    { id: "ny_hat", slot: "head", price: 0, ar: "قُبَّعَةُ رَأْسِ السَّنَة", tr: "кубба‘ату ра’си с-сана", ru: "новогодняя шапка", bald: 1, season: 1 },
+    { id: "ny_coat", slot: "body", price: 0, ar: "مِعْطَف أَحْمَر", tr: "ми‘таф ахмар", ru: "красная шуба", long: 1, season: 1 },
+    { id: "ny_boots", slot: "feet", price: 0, ar: "حِذَاء شَتَوِيّ", tr: "хиза̄’ шатавӣ", ru: "зимние сапоги", season: 1 },
     // Head
     { id: "tarbush", slot: "head", price: 50, ar: "طَرْبُوش", tr: "тарбӯш", ru: "феска", bald: 1 },
     { id: "cap", slot: "head", price: 90, ar: "قُبَّعَة", tr: "кубба‘а", ru: "кепка", bald: 1 },
@@ -72,6 +77,11 @@
     { id: "lantern", slot: "hand", price: 240, ar: "فَانُوس", tr: "фа̄нӯс", ru: "фонарь" },
     { id: "oud", slot: "hand", price: 300, ar: "عُود", tr: "‘ӯд", ru: "уд, струнный инструмент" }
   ];
+  // The suit is put on every camel once. From the day "until" it leaves the shop and the camels by itself.
+  // Next year: a new id and new dates are enough.
+  const SEASON = { id: "ny2027", from: new Date(2026, 11, 20), until: new Date(2027, 0, 15), last: "до 14 января", look: { head: "ny_hat", body: "ny_coat", feet: "ny_boots" } };
+  SEASON.on = Date.now() >= +SEASON.from && Date.now() < +SEASON.until;
+  if (!SEASON.on) for (let i = ITEMS.length; i--;) if (ITEMS[i].season) ITEMS.splice(i, 1);
   const BY_ID = {}; ITEMS.forEach(x => { BY_ID[x.id] = x; });
 
   // What is really on the camel. Under a T-shirt, a jacket and so on he never stands without trousers:
@@ -131,5 +141,5 @@
     clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove(kind), kind === "sad" ? 1400 : 1700);
   }
 
-  window.JAMAL_CAMEL = { SLOTS, ITEMS, BY_ID, FULL, BUST, BUDDY, svg, draw, thumb, act, outfit };
+  window.JAMAL_CAMEL = { SLOTS, ITEMS, BY_ID, SEASON, FULL, BUST, BUDDY, svg, draw, thumb, act, outfit };
 })();

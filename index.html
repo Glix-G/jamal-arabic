@@ -982,6 +982,7 @@ main { padding-block: 6px 48px; }
         giveGift();
       }
       synced = true;
+      if (WORDS.length) season();
       save();
       if (WORDS.length) { renderProgress(); dress(); if (!$("#view-camel").hidden) renderCamel(); if (!$("#view-tree").hidden) { drawTree(false); renderWord(); } }   // the answer came after the first render
     } catch (e) { console.warn("load failed", e); }
@@ -1013,6 +1014,20 @@ main { padding-block: 6px 48px; }
     if (P.earn && P.earn.gift) return;
     P.earn = Object.assign({}, P.earn, { gift: 50 + 10 * Math.min(Object.keys(P.learned || {}).length, P.solved || 0) });
     save();
+  }
+  // New Year suit (CM.SEASON): put on once for everyone; after the holidays the things worn before come back.
+  //   P.season  the season that has already dressed this camel, P.before  the outfit before it
+  function season() {
+    const N = CM.SEASON, look = Object.assign({}, P.look), before = P.before || {};
+    if (N.on) {
+      if (P.season === N.id) return;
+      P.season = N.id; P.before = P.look || {}; Object.assign(look, N.look); delete look.neck;
+    } else {
+      const gone = Object.keys(N.look).filter(s => look[s] === N.look[s]); if (!gone.length) return;
+      gone.concat(look.neck ? [] : "neck").forEach(s => { if (before[s] && CM.BY_ID[before[s]]) look[s] = before[s]; else delete look[s]; });
+      delete P.before;
+    }
+    P.look = look; P.lookAt = Date.now(); save();
   }
   function reward(n) {
     P.earn = P.earn || {}; P.earn[DEVICE] = (P.earn[DEVICE] || 0) + n;
@@ -1058,7 +1073,7 @@ main { padding-block: 6px 48px; }
     $("#wr-tabs").innerHTML = CM.SLOTS.map(([id, name]) => `<button data-slot="${id}" aria-pressed="${id === W.slot}">${name}</button>`).join("");
     $("#wr-grid").innerHTML = CM.ITEMS.filter(i => i.slot === W.slot).map(i => `<button class="wr-item" data-item="${i.id}" aria-pressed="${i.id === W.sel}">
         <span class="pic">${CM.thumb(i.id)}</span><span class="ar" lang="ar">${i.ar}</span><small>${esc(i.ru)}</small>
-        <span class="tag ${on(i) ? has(i.id) ? "on" : "try" : !has(i.id) && i.price > b ? "far" : ""}">${on(i) ? has(i.id) ? "Надето" : `Примерка · ${i.price}` : i.price === 0 ? "Бесплатно" : has(i.id) ? (i.id in (P.owned || {}) ? "Куплено" : "В подарок") : `<i class="coin"></i>${i.price}`}</span></button>`).join("");
+        <span class="tag ${on(i) ? has(i.id) ? "on" : "try" : !has(i.id) && i.price > b ? "far" : ""}">${on(i) ? has(i.id) ? "Надето" : `Примерка · ${i.price}` : i.season ? CM.SEASON.last : i.price === 0 ? "Бесплатно" : has(i.id) ? (i.id in (P.owned || {}) ? "Куплено" : "В подарок") : `<i class="coin"></i>${i.price}`}</span></button>`).join("");
     const bar = $("#wr-bar");
     const tried = Object.values(W.tries).map(id => CM.BY_ID[id]).filter(Boolean), total = sum(tried.map(i => i.price));
     if (!x && tried.length) {
@@ -1142,7 +1157,7 @@ main { padding-block: 6px 48px; }
     Object.keys(P.learned || {}).forEach(k => { if (!WBY[k] && LEGACY[k]) { P.learned[LEGACY[k]] = true; delete P.learned[k]; moved = true; } });
     if (moved) save();
     $("#loading").hidden = true;
-    giveGift(); dress();
+    giveGift(); if (!REMOTE || synced) season(); dress();
     route();
     window.addEventListener("hashchange", route);
     if (/[?&]say-texts\b/.test(location.search)) dumpSayTexts();
