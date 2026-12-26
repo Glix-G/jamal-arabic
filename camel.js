@@ -9,77 +9,77 @@
 //   gift   comes free together with this thing  price 0   free for everyone
 (() => {
   const PLACES = /*PLACES*/{"body":[215,426,317,600],"head-hair":[223,130,315,301],"head-bald":[223,141,315,290],"lids":[248,235,216,82],"babouche":[236,953,280,92],"beads":[309,454,124,159],"beanie":[245,39,285,227],"bisht":[180,397,389,618],"bisht_white":[180,432,389,583],"bomber":[205,391,338,402],"book":[430,751,136,181],"cap":[252,114,270,159],"cap_mono":[252,114,271,159],"cap_trucker":[252,114,270,159],"coffee":[449,660,202,214],"cord":[204,393,340,372],"crown":[248,84,279,167],"football":[430,785,129,202],"glasses":[235,219,265,111],"ghutra":[185,113,381,582],"ghutra_white":[185,113,381,579],"hoodie":[198,385,353,412],"jeans":[237,659,278,315],"jeans_dark":[231,653,285,359],"jeans_light":[261,678,255,332],"lantern":[439,778,103,240],"loafers":[231,920,289,135],"medal":[320,454,103,197],"misbaha":[442,782,90,236],"ny_boots":[231,889,288,166],"ny_hat":[237,17,295,247],"ny_coat":[182,437,383,550],"oud":[440,779,163,252],"pyjama":[206,393,336,411],"pyjama_pants":[232,661,284,329],"sash":[267,654,212,146],"sandals":[237,927,277,122],"scarf":[301,396,165,291],"sheepskin":[205,435,341,337],"shirt":[227,451,305,325],"shorts":[236,660,279,231],"sirwal":[252,621,264,366],"sneakers":[229,899,292,156],"suede_black":[229,916,292,139],"suede_blue":[229,916,292,139],"suit_pants":[231,653,284,338],"sunglasses":[233,209,268,119],"tank":[263,481,208,268],"sweats":[259,674,257,335],"tarbush":[258,55,267,200],"track_mono":[207,394,333,400],"track_pants":[260,674,255,307],"thawb":[199,432,348,582],"track_velour":[207,390,332,400],"turban":[240,91,291,174],"tuxedo":[209,395,331,390],"vest":[260,487,210,235],"watch":[205,719,74,36]}/*END*/;
-  const SLOTS = [["head", "Голова"], ["body", "Одежда"], ["legs", "Штаны"], ["feet", "Обувь"], ["face", "Очки"], ["neck", "Шея"], ["wrist", "Часы"], ["hand", "В руке"]];
+  const SLOTS = [["head", ruEn("Голова", "Head")], ["body", ruEn("Одежда", "Clothes")], ["legs", ruEn("Штаны", "Trousers")], ["feet", ruEn("Обувь", "Shoes")], ["face", ruEn("Очки", "Glasses")], ["neck", ruEn("Шея", "Neck")], ["wrist", ruEn("Часы", "Watch")], ["hand", ruEn("В руке", "In hand")]];
 
   // ---------- Catalogue ----------
-  // price: points. ar: Arabic word with vowels (it is read aloud), tr: how it sounds, ru: meaning.
+  // price: points. ar: Arabic word with vowels (it is read aloud), tr: how it sounds, ru: meaning, en: meaning in English.
   const ITEMS = [
     // New Year suit: free for everyone, only in the season (see SEASON)
-    { id: "ny_hat", slot: "head", price: 0, ar: "قُبَّعَةُ رَأْسِ السَّنَة", tr: "кубба‘ату ра’си с-сана", ru: "новогодняя шапка", bald: 1, season: 1 },
-    { id: "ny_coat", slot: "body", price: 0, ar: "مِعْطَف أَحْمَر", tr: "ми‘таф ахмар", ru: "красная шуба", long: 1, season: 1 },
-    { id: "ny_boots", slot: "feet", price: 0, ar: "حِذَاء شَتَوِيّ", tr: "хиза̄’ шатавӣ", ru: "зимние сапоги", season: 1 },
+    { id: "ny_hat", slot: "head", price: 0, ar: "قُبَّعَةُ رَأْسِ السَّنَة", tr: "кубба‘ату ра’си с-сана", ru: "новогодняя шапка", en: "New Year hat", tr_en: "qubba‘atu ra’si s-sana", bald: 1, season: 1 },
+    { id: "ny_coat", slot: "body", price: 0, ar: "مِعْطَف أَحْمَر", tr: "ми‘таф ахмар", ru: "красная шуба", en: "red fur coat", long: 1, season: 1 },
+    { id: "ny_boots", slot: "feet", price: 0, ar: "حِذَاء شَتَوِيّ", tr: "хиза̄’ шатавӣ", ru: "зимние сапоги", en: "winter boots", season: 1 },
     // Head
-    { id: "tarbush", slot: "head", price: 50, ar: "طَرْبُوش", tr: "тарбӯш", ru: "феска", bald: 1 },
-    { id: "cap", slot: "head", price: 90, ar: "قُبَّعَة", tr: "кубба‘а", ru: "кепка", bald: 1 },
-    { id: "beanie", slot: "head", price: 100, ar: "قُبَّعَة صُوفِيَّة", tr: "кубба‘а сӯфиййа", ru: "шерстяная шапка", bald: 1 },
-    { id: "turban", slot: "head", price: 120, ar: "عِمَامَة", tr: "‘има̄ма", ru: "чалма", bald: 1 },
-    { id: "cap_trucker", slot: "head", price: 130, ar: "قُبَّعَة رِيَاضِيَّة", tr: "кубба‘а рийа̄диййа", ru: "спортивная кепка", bald: 1 },
-    { id: "ghutra", slot: "head", price: 180, ar: "كُوفِيَّة", tr: "кӯфиййа", ru: "куфия, клетчатый платок", bald: 1 },
-    { id: "ghutra_white", slot: "head", price: 180, ar: "كُوفِيَّة بَيْضَاء", tr: "кӯфиййа байда̄’", ru: "белая куфия", bald: 1 },
-    { id: "cap_mono", slot: "head", price: 200, ar: "قُبَّعَة مُزَخْرَفَة", tr: "кубба‘а музахрафа", ru: "кепка с узором", bald: 1 },
-    { id: "crown", slot: "head", price: 600, ar: "تَاج", tr: "та̄дж", ru: "корона" },
+    { id: "tarbush", slot: "head", price: 50, ar: "طَرْبُوش", tr: "тарбӯш", ru: "феска", en: "fez", bald: 1 },
+    { id: "cap", slot: "head", price: 90, ar: "قُبَّعَة", tr: "кубба‘а", ru: "кепка", en: "cap", bald: 1 },
+    { id: "beanie", slot: "head", price: 100, ar: "قُبَّعَة صُوفِيَّة", tr: "кубба‘а сӯфиййа", ru: "шерстяная шапка", en: "woolly hat", bald: 1 },
+    { id: "turban", slot: "head", price: 120, ar: "عِمَامَة", tr: "‘има̄ма", ru: "чалма", en: "turban", bald: 1 },
+    { id: "cap_trucker", slot: "head", price: 130, ar: "قُبَّعَة رِيَاضِيَّة", tr: "кубба‘а рийа̄диййа", ru: "спортивная кепка", en: "sports cap", bald: 1 },
+    { id: "ghutra", slot: "head", price: 180, ar: "كُوفِيَّة", tr: "кӯфиййа", ru: "куфия, клетчатый платок", en: "keffiyeh, checked headscarf", bald: 1 },
+    { id: "ghutra_white", slot: "head", price: 180, ar: "كُوفِيَّة بَيْضَاء", tr: "кӯфиййа байда̄’", ru: "белая куфия", en: "white keffiyeh", bald: 1 },
+    { id: "cap_mono", slot: "head", price: 200, ar: "قُبَّعَة مُزَخْرَفَة", tr: "кубба‘а музахрафа", ru: "кепка с узором", en: "patterned cap", bald: 1 },
+    { id: "crown", slot: "head", price: 600, ar: "تَاج", tr: "та̄дж", ru: "корона", en: "crown" },
     // Clothes
-    { id: "tank", slot: "body", price: 50, ar: "قَمِيص دَاخِلِيّ", tr: "камӣс да̄хилӣ", ru: "майка" },
-    { id: "shirt", slot: "body", price: 80, ar: "قَمِيص", tr: "камӣс", ru: "рубашка, футболка" },
-    { id: "pyjama", slot: "body", price: 120, ar: "بِيجَامَا", tr: "бӣджа̄ма̄", ru: "пижама" },
-    { id: "thawb", slot: "body", price: 150, ar: "ثَوْب", tr: "сауб", ru: "длинная рубаха", long: 1 },
-    { id: "hoodie", slot: "body", price: 170, ar: "سُتْرَة بِقُبَّعَة", tr: "сутра би-кубба‘а", ru: "худи, кофта с капюшоном" },
-    { id: "track_velour", slot: "body", price: 220, ar: "سُتْرَة رِيَاضِيَّة", tr: "сутра рийа̄диййа", ru: "спортивная кофта" },
-    { id: "cord", slot: "body", price: 240, ar: "سُتْرَة بُنِّيَّة", tr: "сутра бунниййа", ru: "коричневая куртка" },
-    { id: "vest", slot: "body", price: 260, ar: "صَدْرِيَّة", tr: "садриййа", ru: "жилет" },
-    { id: "bomber", slot: "body", price: 280, ar: "سُتْرَة زَرْقَاء", tr: "сутра зарка̄’", ru: "синяя куртка" },
-    { id: "track_mono", slot: "body", price: 320, ar: "سُتْرَة مُزَخْرَفَة", tr: "сутра музахрафа", ru: "кофта с узором" },
-    { id: "sheepskin", slot: "body", price: 400, ar: "سُتْرَة جِلْدِيَّة", tr: "сутра джилдиййа", ru: "кожаная куртка, дублёнка" },
-    { id: "bisht", slot: "body", price: 450, ar: "بِشْت", tr: "бишт", ru: "парадный плащ", long: 1 },
-    { id: "bisht_white", slot: "body", price: 450, ar: "بِشْت أَبْيَض", tr: "бишт абйад", ru: "белая накидка", long: 1 },
-    { id: "tuxedo", slot: "body", price: 500, ar: "بَدْلَة رَسْمِيَّة", tr: "бадла расмиййа", ru: "парадный костюм" },
+    { id: "tank", slot: "body", price: 50, ar: "قَمِيص دَاخِلِيّ", tr: "камӣс да̄хилӣ", ru: "майка", en: "tank top" },
+    { id: "shirt", slot: "body", price: 80, ar: "قَمِيص", tr: "камӣс", ru: "рубашка, футболка", en: "shirt, T-shirt" },
+    { id: "pyjama", slot: "body", price: 120, ar: "بِيجَامَا", tr: "бӣджа̄ма̄", ru: "пижама", en: "pyjamas" },
+    { id: "thawb", slot: "body", price: 150, ar: "ثَوْب", tr: "сауб", ru: "длинная рубаха", en: "long robe", long: 1 },
+    { id: "hoodie", slot: "body", price: 170, ar: "سُتْرَة بِقُبَّعَة", tr: "сутра би-кубба‘а", ru: "худи, кофта с капюшоном", en: "hoodie" },
+    { id: "track_velour", slot: "body", price: 220, ar: "سُتْرَة رِيَاضِيَّة", tr: "сутра рийа̄диййа", ru: "спортивная кофта", en: "sports jacket" },
+    { id: "cord", slot: "body", price: 240, ar: "سُتْرَة بُنِّيَّة", tr: "сутра бунниййа", ru: "коричневая куртка", en: "brown jacket" },
+    { id: "vest", slot: "body", price: 260, ar: "صَدْرِيَّة", tr: "садриййа", ru: "жилет", en: "waistcoat" },
+    { id: "bomber", slot: "body", price: 280, ar: "سُتْرَة زَرْقَاء", tr: "сутра зарка̄’", ru: "синяя куртка", en: "blue jacket" },
+    { id: "track_mono", slot: "body", price: 320, ar: "سُتْرَة مُزَخْرَفَة", tr: "сутра музахрафа", ru: "кофта с узором", en: "patterned jacket" },
+    { id: "sheepskin", slot: "body", price: 400, ar: "سُتْرَة جِلْدِيَّة", tr: "сутра джилдиййа", ru: "кожаная куртка, дублёнка", en: "leather jacket, sheepskin coat" },
+    { id: "bisht", slot: "body", price: 450, ar: "بِشْت", tr: "бишт", ru: "парадный плащ", en: "formal cloak", long: 1 },
+    { id: "bisht_white", slot: "body", price: 450, ar: "بِشْت أَبْيَض", tr: "бишт абйад", ru: "белая накидка", en: "white cloak", long: 1 },
+    { id: "tuxedo", slot: "body", price: 500, ar: "بَدْلَة رَسْمِيَّة", tr: "бадла расмиййа", ru: "парадный костюм", en: "formal suit" },
     // Trousers
-    { id: "shorts", slot: "legs", price: 0, ar: "بَنْطَلُون قَصِير", tr: "банталӯн касӣр", ru: "шорты" },
-    { id: "pyjama_pants", slot: "legs", price: 80, ar: "بَنْطَلُون النَّوْم", tr: "банталӯн ан-наум", ru: "штаны для сна" },
-    { id: "sweats", slot: "legs", price: 110, ar: "بَنْطَلُون رِيَاضِيّ", tr: "банталӯн рийа̄дӣ", ru: "спортивные штаны" },
-    { id: "jeans", slot: "legs", price: 120, ar: "بَنْطَلُون جِينْز", tr: "банталӯн джӣнз", ru: "джинсы" },
-    { id: "sirwal", slot: "legs", price: 140, ar: "سِرْوَال", tr: "сирва̄л", ru: "шаровары", gift: "vest" },
-    { id: "jeans_light", slot: "legs", price: 160, ar: "بَنْطَلُون أَزْرَق", tr: "банталӯн азрак", ru: "синие штаны" },
-    { id: "jeans_dark", slot: "legs", price: 160, ar: "بَنْطَلُون أَسْوَد", tr: "банталӯн асвад", ru: "чёрные штаны" },
-    { id: "suit_pants", slot: "legs", price: 200, ar: "بَنْطَلُون رَسْمِيّ", tr: "банталӯн расмӣ", ru: "брюки к костюму" },
-    { id: "track_pants", slot: "legs", price: 220, ar: "بَنْطَلُون مُزَخْرَف", tr: "банталӯн музахраф", ru: "штаны с узором" },
+    { id: "shorts", slot: "legs", price: 0, ar: "بَنْطَلُون قَصِير", tr: "банталӯн касӣр", ru: "шорты", en: "shorts" },
+    { id: "pyjama_pants", slot: "legs", price: 80, ar: "بَنْطَلُون النَّوْم", tr: "банталӯн ан-наум", ru: "штаны для сна", en: "pyjama trousers" },
+    { id: "sweats", slot: "legs", price: 110, ar: "بَنْطَلُون رِيَاضِيّ", tr: "банталӯн рийа̄дӣ", ru: "спортивные штаны", en: "sports trousers" },
+    { id: "jeans", slot: "legs", price: 120, ar: "بَنْطَلُون جِينْز", tr: "банталӯн джӣнз", ru: "джинсы", en: "jeans" },
+    { id: "sirwal", slot: "legs", price: 140, ar: "سِرْوَال", tr: "сирва̄л", ru: "шаровары", en: "baggy trousers", gift: "vest" },
+    { id: "jeans_light", slot: "legs", price: 160, ar: "بَنْطَلُون أَزْرَق", tr: "банталӯн азрак", ru: "синие штаны", en: "blue trousers" },
+    { id: "jeans_dark", slot: "legs", price: 160, ar: "بَنْطَلُون أَسْوَد", tr: "банталӯн асвад", ru: "чёрные штаны", en: "black trousers" },
+    { id: "suit_pants", slot: "legs", price: 200, ar: "بَنْطَلُون رَسْمِيّ", tr: "банталӯн расмӣ", ru: "брюки к костюму", en: "suit trousers" },
+    { id: "track_pants", slot: "legs", price: 220, ar: "بَنْطَلُون مُزَخْرَف", tr: "банталӯн музахраф", ru: "штаны с узором", en: "patterned trousers" },
     // Shoes
-    { id: "sandals", slot: "feet", price: 40, ar: "صَنْدَل", tr: "сандал", ru: "сандалии" },
-    { id: "babouche", slot: "feet", price: 130, ar: "بُلْغَة", tr: "булга", ru: "остроносые туфли" },
-    { id: "suede_blue", slot: "feet", price: 170, ar: "حِذَاء أَزْرَق", tr: "хиза̄’ азрак", ru: "синие кеды" },
-    { id: "suede_black", slot: "feet", price: 170, ar: "حِذَاء أَسْوَد", tr: "хиза̄’ асвад", ru: "чёрные кеды" },
-    { id: "sneakers", slot: "feet", price: 200, ar: "حِذَاء رِيَاضِيّ", tr: "хиза̄’ рийа̄дӣ", ru: "кроссовки" },
-    { id: "loafers", slot: "feet", price: 260, ar: "حِذَاء رَسْمِيّ", tr: "хиза̄’ расмӣ", ru: "туфли к костюму" },
+    { id: "sandals", slot: "feet", price: 40, ar: "صَنْدَل", tr: "сандал", ru: "сандалии", en: "sandals" },
+    { id: "babouche", slot: "feet", price: 130, ar: "بُلْغَة", tr: "булга", ru: "остроносые туфли", en: "pointed slippers" },
+    { id: "suede_blue", slot: "feet", price: 170, ar: "حِذَاء أَزْرَق", tr: "хиза̄’ азрак", ru: "синие кеды", en: "blue shoes" },
+    { id: "suede_black", slot: "feet", price: 170, ar: "حِذَاء أَسْوَد", tr: "хиза̄’ асвад", ru: "чёрные кеды", en: "black shoes" },
+    { id: "sneakers", slot: "feet", price: 200, ar: "حِذَاء رِيَاضِيّ", tr: "хиза̄’ рийа̄дӣ", ru: "кроссовки", en: "trainers" },
+    { id: "loafers", slot: "feet", price: 260, ar: "حِذَاء رَسْمِيّ", tr: "хиза̄’ расмӣ", ru: "туфли к костюму", en: "dress shoes" },
     // Glasses
-    { id: "glasses", slot: "face", price: 70, ar: "نَظَّارَة", tr: "назза̄ра", ru: "очки" },
-    { id: "sunglasses", slot: "face", price: 140, ar: "نَظَّارَة شَمْسِيَّة", tr: "назза̄ра шамсиййа", ru: "солнечные очки" },
+    { id: "glasses", slot: "face", price: 70, ar: "نَظَّارَة", tr: "назза̄ра", ru: "очки", en: "glasses" },
+    { id: "sunglasses", slot: "face", price: 140, ar: "نَظَّارَة شَمْسِيَّة", tr: "назза̄ра шамсиййа", ru: "солнечные очки", en: "sunglasses" },
     // Neck
-    { id: "beads", slot: "neck", price: 60, ar: "عِقْد", tr: "‘икд", ru: "бусы" },
-    { id: "scarf", slot: "neck", price: 110, ar: "وِشَاح", tr: "виша̄х", ru: "шарф" },
-    { id: "medal", slot: "neck", price: 220, ar: "مِيدَالِيَّة", tr: "мӣда̄лиййа", ru: "медаль" },
+    { id: "beads", slot: "neck", price: 60, ar: "عِقْد", tr: "‘икд", ru: "бусы", en: "necklace" },
+    { id: "scarf", slot: "neck", price: 110, ar: "وِشَاح", tr: "виша̄х", ru: "шарф", en: "scarf" },
+    { id: "medal", slot: "neck", price: 220, ar: "مِيدَالِيَّة", tr: "мӣда̄лиййа", ru: "медаль", en: "medal" },
     // Wrist
-    { id: "watch", slot: "wrist", price: 250, ar: "سَاعَة", tr: "са̄‘а", ru: "часы" },
+    { id: "watch", slot: "wrist", price: 250, ar: "سَاعَة", tr: "са̄‘а", ru: "часы", en: "watch" },
     // Hand
-    { id: "book", slot: "hand", price: 60, ar: "كِتَاب", tr: "кита̄б", ru: "книга" },
-    { id: "misbaha", slot: "hand", price: 90, ar: "مِسْبَحَة", tr: "мисбаха", ru: "чётки" },
-    { id: "football", slot: "hand", price: 100, ar: "كُرَة", tr: "кура", ru: "мяч" },
-    { id: "coffee", slot: "hand", price: 160, ar: "دَلَّة", tr: "далла", ru: "арабский кофейник" },
-    { id: "lantern", slot: "hand", price: 240, ar: "فَانُوس", tr: "фа̄нӯс", ru: "фонарь" },
-    { id: "oud", slot: "hand", price: 300, ar: "عُود", tr: "‘ӯд", ru: "уд, струнный инструмент" }
+    { id: "book", slot: "hand", price: 60, ar: "كِتَاب", tr: "кита̄б", ru: "книга", en: "book" },
+    { id: "misbaha", slot: "hand", price: 90, ar: "مِسْبَحَة", tr: "мисбаха", ru: "чётки", en: "prayer beads" },
+    { id: "football", slot: "hand", price: 100, ar: "كُرَة", tr: "кура", ru: "мяч", en: "ball" },
+    { id: "coffee", slot: "hand", price: 160, ar: "دَلَّة", tr: "далла", ru: "арабский кофейник", en: "Arabic coffee pot" },
+    { id: "lantern", slot: "hand", price: 240, ar: "فَانُوس", tr: "фа̄нӯс", ru: "фонарь", en: "lantern" },
+    { id: "oud", slot: "hand", price: 300, ar: "عُود", tr: "‘ӯд", ru: "уд, струнный инструмент", en: "oud, string instrument" }
   ];
   // Every camel wears the suit until the learner switches to their own outfit (P.santa in index.html). From the day "until" it leaves the shop and the camels by itself.
   // Next year: a new id and new dates are enough.
-  const SEASON = { id: "ny2027", from: new Date(2026, 11, 20), until: new Date(2027, 0, 15), last: "до 14 января", look: { head: "ny_hat", body: "ny_coat", feet: "ny_boots" } };
+  const SEASON = { id: "ny2027", from: new Date(2026, 11, 20), until: new Date(2027, 0, 15), last: ruEn("до 14 января", "until 14 Jan"), look: { head: "ny_hat", body: "ny_coat", feet: "ny_boots" } };
   SEASON.on = Date.now() >= +SEASON.from && Date.now() < +SEASON.until;
   if (!SEASON.on) for (let i = ITEMS.length; i--;) if (ITEMS[i].season) ITEMS.splice(i, 1);
   const BY_ID = {}; ITEMS.forEach(x => { BY_ID[x.id] = x; });
